@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="da" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andreas' Træningsdashboard — Base 2026/27</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background-color: #0b0f19; color: #e2e8f0; font-family: Inter, system-ui, sans-serif; }
+    .card { background: #131a2a; border: 1px solid #1e293b; border-radius: 14px; }
+    .z1 { background: #64748b; }
+    .z2 { background: #3b82f6; }
+    .z3 { background: #10b981; }
+    .z4 { background: #f59e0b; }
+    .z5 { background: #ef4444; }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 max-w-7xl mx-auto">
+
+  <!-- Header -->
+  <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">🚴‍♂️ Base-Træningsdashboard</h1>
+      <p class="text-slate-400 text-sm mt-1">
+        12-ugers Aerob Base (Man–Fre, 10t/uge) • Opdateret: <span id="updated-at">—</span>
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="./trappe_150_220.zwo" download class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-sm font-medium text-white transition">
+        ⬇️ Zwift: 50-150W Trappe + 150/220W (.zwo)
+      </a>
+      <button onclick="configureApiKey()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-200 border border-slate-700 transition">
+        🔑 Intervals API-nøgle
+      </button>
+    </div>
+  </header>
+
+  <!-- KPI Cards -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">Aktuel FTP</div>
+      <div id="kpi-ftp" class="text-2xl font-bold text-white mt-1">— W</div>
+      <div id="kpi-hr" class="text-xs text-slate-400 mt-1">Makspuls: — bpm</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">Seneste EF (NP/Puls)</div>
+      <div id="kpi-ef" class="text-2xl font-bold text-emerald-400 mt-1">—</div>
+      <div class="text-xs text-slate-400 mt-1">Højere = stærkere motor</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">Seneste Pw:Hr Drift</div>
+      <div id="kpi-drift" class="text-2xl font-bold text-sky-400 mt-1">— %</div>
+      <div class="text-xs text-slate-400 mt-1">Mål: under 5% på 2t Z2</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">Gennemførte Ture (180d)</div>
+      <div id="kpi-count" class="text-2xl font-bold text-amber-400 mt-1">—</div>
+      <div class="text-xs text-slate-400 mt-1">Synkroniseret via GitHub Actions</div>
+    </div>
+  </section>
+
+  <!-- 12-Week Plan -->
+  <section class="card p-5 md:p-6 mb-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+      <div>
+        <h2 class="text-xl font-bold text-white">📅 12-Ugers Træningsprogram</h2>
+        <p class="text-sm text-slate-400 mt-0.5">Vælg en uge for at se pas, intervaller, downloade .zwo eller sende til Intervals.icu</p>
+      </div>
+      <div class="flex flex-wrap gap-1.5" id="week-tabs"></div>
+    </div>
+
+    <div id="week-banner" class="mb-5 p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/80 text-sm text-slate-300 flex flex-col md:flex-row md:items-center md:justify-between gap-2"></div>
+
+    <div id="workouts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- Charts (5 key progression graphs) -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <div class="card p-5">
+      <h3 class="text-base font-semibold text-white mb-3">1. 📈 Aerob Effektivitet (EF = NP / Puls + snit)</h3>
+      <canvas id="efChart" height="140"></canvas>
+    </div>
+    <div class="card p-5">
+      <h3 class="text-base font-semibold text-white mb-3">2. 💓 Cardiac Drift (Pw:Hr %) — Mål &lt; 5%</h3>
+      <canvas id="driftChart" height="140"></canvas>
+    </div>
+    <div class="card p-5">
+      <h3 class="text-base font-semibold text-white mb-3">3. ⏱️ Ugentlig Volumen (Timer pr. uge)</h3>
+      <canvas id="volChart" height="140"></canvas>
+    </div>
+    <div class="card p-5">
+      <h3 class="text-base font-semibold text-white mb-3">4. 🎨 Tid i Watt-zoner pr. uge (minutter)</h3>
+      <canvas id="zoneChart" height="140"></canvas>
+    </div>
+    <div class="card p-5 lg:col-span-2">
+      <h3 class="text-base font-semibold text-white mb-3">5. 🏋️ Fitness (CTL) &amp; Træthed (ATL)</h3>
+      <canvas id="pmcChart" height="90"></canvas>
+    </div>
+  </section>
+
+  <!-- Recent Activities -->
+  <section class="card p-5 md:p-6">
+    <h2 class="text-xl font-bold text-white mb-4">🏁 Seneste Gennemførte Træninger</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="text-xs text-slate-400 uppercase border-b border-slate-800">
+          <tr>
+            <th class="py-2.5 pr-4">Dato</th>
+            <th class="py-2.5 pr-4">Aktivitet</th>
+            <th class="py-2.5 pr-4">Varighed</th>
+            <th class="py-2.5 pr-4">Gns / NP Watt</th>
+            <th class="py-2.5 pr-4">Gns Puls</th>
+            <th class="py-2.5 pr-4">EF</th>
+            <th class="py-2.5 pr-4">Pw:Hr</th>
+            <th class="py-2.5">TSS</th>
+          </tr>
+        </thead>
+        <tbody id="activities-body" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 hidden px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-xl"></div>
+
+  <script>
+    let athleteFTP = 285;
+    let athleteId = 'i115519';
+    let planData = [];
+    let selectedWeek = 1;
+    let efChartInstance = null;
+    let driftChartInstance = null;
+    let volChartInstance = null;
+    let zoneChartInstance = null;
+    let pmcChartInstance = null;
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `fixed bottom-5 right-5 px-4 py-3 rounded-xl text-white text-sm font-medium shadow-xl ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3500);
+    }
+
+    function configureApiKey() {
+      const current = localStorage.getItem('intervals_api_key') || '';
+      const key = prompt('Indtast din Intervals.icu API-nøgle (gemmes kun lokalt i din browser til 1-kliks push):', current);
+      if (key !== null) {
+        localStorage.setItem('intervals_api_key', key.trim());
+        showToast('✅ API-nøgle gemt i din browser');
+      }
+    }
+
+    async function loadAll() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        const data = await res.json();
+
+        document.getElementById('updated-at').textContent = data.updated_at || '—';
+        athleteFTP = data.athlete?.ftp || 285;
+        athleteId = data.athlete?.id || 'i115519';
+        document.getElementById('kpi-ftp').textContent = `${athleteFTP} W`;
+        document.getElementById('kpi-hr').textContent = `Makspuls: ${data.athlete?.max_hr || 204} bpm`;
+
+        planData = data.plan || [];
+        renderWeekTabs();
+        renderWeek(selectedWeek);
+        renderActivities(data.activities || []);
+        renderCharts(data.activities || []);
+      } catch (e) {
+        console.error(e);
+        showToast('Kunne ikke indlæse data.json', true);
+      }
+    }
+
+    function renderWeekTabs() {
+      const container = document.getElementById('week-tabs');
+      container.innerHTML = '';
+      planData.forEach(w => {
+        const btn = document.createElement('button');
+        const active = w.week === selectedWeek;
+        const isRec = w.type === 'recovery';
+        btn.className = `px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active ? 'bg-blue-600 text-white' :
+          isRec ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/60 hover:bg-emerald-900/60' :
+          'bg-slate-800 text-slate-300 hover:bg-slate-700'
+        }`;
+        btn.textContent = w.week === 4 ? `Uge 4 (Jul)` : `Uge ${w.week}`;
+        btn.onclick = () => { selectedWeek = w.week; renderWeekTabs(); renderWeek(w.week); };
+        container.appendChild(btn);
+      });
+    }
+
+    function findWorkout(workoutId) {
+      for (const w of planData) {
+        for (const wo of w.workouts) {
+          if (wo.id === workoutId) return wo;
+        }
+      }
+      return null;
+    }
+
+    function downloadZwo(workoutId) {
+      const wo = findWorkout(workoutId);
+      if (!wo) return;
+      const blocksXml = wo.blocks.map(b =>
+        `        <SteadyState Duration="${Math.round(b.duration_min * 60)}" Power="${(b.pct_ftp / 100).toFixed(2)}" />`
+      ).join('\n');
+
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<workout_file>\n    <author>Andreas Base Dashboard</author>\n    <name>${wo.title}</name>\n    <description>${wo.focus} - ${wo.metric}</description>\n    <sportType>bike</sportType>\n    <workout>\n${blocksXml}\n    </workout>\n</workout_file>\n`;
+      const blob = new Blob([xml], { type: 'application/xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${workoutId}.zwo`;
+      a.click();
+    }
+
+    async function pushWorkout(workoutId, targetDate) {
+      const apiKey = localStorage.getItem('intervals_api_key');
+      if (!apiKey) {
+        configureApiKey();
+        return;
+      }
+      const wo = findWorkout(workoutId);
+      if (!wo) return;
+
+      try {
+        const res = await fetch(`https://intervals.icu/api/v1/athlete/${athleteId}/events`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Basic ' + btoa('API_KEY:' + apiKey),
+          },
+          body: JSON.stringify({
+            category: 'WORKOUT',
+            start_date_local: `${targetDate}T09:00:00`,
+            type: 'Ride',
+            name: wo.title,
+            description: `${wo.focus} | Fokus: ${wo.metric}\n\n${wo.intervals_text}`,
+          }),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        showToast('✅ Træning sendt til Intervals.icu!');
+      } catch (e) {
+        console.error(e);
+        showToast('❌ Kunne ikke sende til Intervals.icu (tjek API-nøgle)', true);
+      }
+    }
+
+    function renderWeek(weekNum) {
+      const w = planData.find(x => x.week === weekNum);
+      if (!w) return;
+
+      document.getElementById('week-banner').innerHTML = `
+        <div>
+          <span class="font-semibold text-white">${w.block}</span>
+          <span class="text-slate-400 ml-2">(${w.start_date} til ${w.end_date})</span>
+          <div class="text-xs text-slate-400 mt-0.5">${w.note}</div>
+        </div>
+        <div class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-blue-300 border border-slate-700 whitespace-nowrap">
+          Total: ${w.total_hours} timer
+        </div>
+      `;
+
+      const grid = document.getElementById('workouts-grid');
+      grid.innerHTML = '';
+      w.workouts.forEach(wo => {
+        const totalMin = wo.duration_min;
+        const bars = wo.blocks.map(b => {
+          const widthPct = Math.max(8, (b.duration_min / totalMin) * 100);
+          const watts = Math.round((b.pct_ftp / 100) * athleteFTP);
+          return `<div title="${b.label}: ${b.duration_min}m @ ${watts}W (${b.pct_ftp}%)" class="${b.zone.toLowerCase()} h-3 rounded-sm" style="width:${widthPct}%"></div>`;
+        }).join('');
+
+        const blocksList = wo.blocks.map(b => {
+          const watts = Math.round((b.pct_ftp / 100) * athleteFTP);
+          return `<div class="flex justify-between text-xs text-slate-400">
+            <span>${b.label}</span>
+            <span class="text-slate-200 font-medium">${b.duration_min}m @ ${watts}W (${b.pct_ftp}%)</span>
+          </div>`;
+        }).join('');
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between gap-3';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span class="font-semibold text-blue-400">${wo.day} • ${wo.date}</span>
+              <span>${wo.duration_min} min</span>
+            </div>
+            <h4 class="font-bold text-white text-sm mb-1">${wo.title}</h4>
+            <div class="text-xs text-emerald-400 mb-2">📊 ${wo.metric}</div>
+            <div class="flex gap-1 mb-3">${bars}</div>
+            <div class="space-y-1">${blocksList}</div>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-800">
+            <button onclick="pushWorkout('${wo.id}', '${wo.date}')" class="flex-1 py-1.5 px-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">
+              🚀 Send til Intervals.icu
+            </button>
+            <button onclick="downloadZwo('${wo.id}')" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
+              .zwo
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderActivities(acts) {
+      document.getElementById('kpi-count').textContent = acts.length;
+      const latestEf = acts.find(a => a.ef !== null);
+      const latestDrift = acts.find(a => a.decoupling !== null);
+      if (latestEf) document.getElementById('kpi-ef').textContent = latestEf.ef;
+      if (latestDrift) document.getElementById('kpi-drift').textContent = `${latestDrift.decoupling}%`;
+
+      const tbody = document.getElementById('activities-body');
+      tbody.innerHTML = '';
+      acts.slice(0, 15).forEach(a => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2.5 pr-4 whitespace-nowrap">${a.date}</td>
+          <td class="py-2.5 pr-4 font-medium text-white">${a.name}</td>
+          <td class="py-2.5 pr-4">${a.duration_min} min</td>
+          <td class="py-2.5 pr-4">${a.avg_watts || '—'} / ${a.np_watts || '—'} W</td>
+          <td class="py-2.5 pr-4">${a.avg_hr || '—'} bpm</td>
+          <td class="py-2.5 pr-4 text-emerald-400 font-semibold">${a.ef || '—'}</td>
+          <td class="py-2.5 pr-4 text-sky-400">${a.decoupling !== null ? a.decoupling + '%' : '—'}</td>
+          <td class="py-2.5">${a.tss || '—'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function getWeekKey(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      const day = d.getDay() || 7;
+      d.setDate(d.getDate() - day + 1);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function renderCharts(acts) {
+      const sorted = [...acts].reverse();
+      const chartOpts = {
+        plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 12 } } },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
+        }
+      };
+
+      const efActs = sorted.filter(a => a.ef !== null);
+      const efVals = efActs.map(a => a.ef);
+      const efAvg = efVals.map((_, i) => {
+        const slice = efVals.slice(Math.max(0, i - 4), i + 1);
+        return +(slice.reduce((s, v) => s + v, 0) / slice.length).toFixed(2);
+      });
+      if (efChartInstance) efChartInstance.destroy();
+      efChartInstance = new Chart(document.getElementById('efChart'), {
+        type: 'line',
+        data: {
+          labels: efActs.map(a => a.date),
+          datasets: [
+            { label: 'EF', data: efVals, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', tension: 0.25, fill: true },
+            { label: 'Trend (snit)', data: efAvg, borderColor: '#fbbf24', borderDash: [5, 4], tension: 0.3, pointRadius: 0 }
+          ]
+        },
+        options: chartOpts
+      });
+
+      const driftActs = sorted.filter(a => a.decoupling !== null);
+      if (driftChartInstance) driftChartInstance.destroy();
+      driftChartInstance = new Chart(document.getElementById('driftChart'), {
+        type: 'line',
+        data: {
+          labels: driftActs.map(a => a.date),
+          datasets: [
+            { label: 'Pw:Hr %', data: driftActs.map(a => a.decoupling), borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.12)', tension: 0.25, fill: true },
+            { label: 'Mål (5%)', data: driftActs.map(() => 5), borderColor: '#10b981', borderDash: [6, 4], pointRadius: 0 }
+          ]
+        },
+        options: chartOpts
+      });
+
+      const weekly = {};
+      sorted.forEach(a => {
+        const wk = getWeekKey(a.date);
+        if (!weekly[wk]) weekly[wk] = { hours: 0, z: [0, 0, 0, 0, 0] };
+        weekly[wk].hours += (a.duration_min || 0) / 60;
+        (a.zone_times || []).slice(0, 5).forEach((sec, idx) => {
+          weekly[wk].z[idx] += (sec || 0) / 60;
+        });
+      });
+      const wkLabels = Object.keys(weekly).sort();
+
+      if (volChartInstance) volChartInstance.destroy();
+      volChartInstance = new Chart(document.getElementById('volChart'), {
+        type: 'bar',
+        data: {
+          labels: wkLabels,
+          datasets: [{ label: 'Timer', data: wkLabels.map(k => +weekly[k].hours.toFixed(1)), backgroundColor: '#3b82f6', borderRadius: 4 }]
+        },
+        options: chartOpts
+      });
+
+      if (zoneChartInstance) zoneChartInstance.destroy();
+      zoneChartInstance = new Chart(document.getElementById('zoneChart'), {
+        type: 'bar',
+        data: {
+          labels: wkLabels,
+          datasets: [
+            { label: 'Z1', data: wkLabels.map(k => Math.round(weekly[k].z[0])), backgroundColor: '#64748b' },
+            { label: 'Z2', data: wkLabels.map(k => Math.round(weekly[k].z[1])), backgroundColor: '#3b82f6' },
+            { label: 'Z3', data: wkLabels.map(k => Math.round(weekly[k].z[2])), backgroundColor: '#10b981' },
+            { label: 'Z4', data: wkLabels.map(k => Math.round(weekly[k].z[3])), backgroundColor: '#f59e0b' },
+            { label: 'Z5+', data: wkLabels.map(k => Math.round(weekly[k].z[4])), backgroundColor: '#ef4444' },
+          ]
+        },
+        options: {
+          ...chartOpts,
+          scales: {
+            x: { stacked: true, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+            y: { stacked: true, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
+          }
+        }
+      });
+
+      const pmcActs = sorted.filter(a => a.ctl !== null);
+      if (pmcChartInstance) pmcChartInstance.destroy();
+      pmcChartInstance = new Chart(document.getElementById('pmcChart'), {
+        type: 'line',
+        data: {
+          labels: pmcActs.map(a => a.date),
+          datasets: [
+            { label: 'Fitness (CTL)', data: pmcActs.map(a => Math.round(a.ctl)), borderColor: '#3b82f6', tension: 0.3 },
+            { label: 'Træthed (ATL)', data: pmcActs.map(a => Math.round(a.atl || 0)), borderColor: '#a855f7', tension: 0.3 }
+          ]
+        },
+        options: chartOpts
+      });
+    }
+
+    loadAll();
+  </script>
+</body>
+</html>

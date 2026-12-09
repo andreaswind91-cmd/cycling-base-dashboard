@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+    <author>Andreas Base Dashboard</author>
+    <name>Trappe 50-150W + Manuel 150W / 220W</name>
+    <description>10 min opvarmningstrappe 50-150W, derefter skiftevis 150W og 220W blokke. Tryk Tab / Skip i Zwift for at skifte blok manuelt.</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="Custom"/>
+    </tags>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.18" PowerHigh="0.53" />
+        <SteadyState Duration="3600" Power="0.53" />
+        <SteadyState Duration="3600" Power="0.77" />
+        <SteadyState Duration="3600" Power="0.53" />
+        <SteadyState Duration="3600" Power="0.77" />
+        <SteadyState Duration="3600" Power="0.53" />
+        <SteadyState Duration="3600" Power="0.77" />
+        <SteadyState Duration="3600" Power="0.53" />
+        <SteadyState Duration="3600" Power="0.77" />
+    </workout>
+</workout_file>

@@ -1,0 +1,4176 @@
+{
+  "updated_at": "2026-12-09 22:47 UTC",
+  "athlete": {
+    "id": "i115519",
+    "name": "Andreas Wind",
+    "ftp": 285,
+    "eftp": 285,
+    "max_hr": 204,
+    "weight": null
+  },
+  "activities": [
+    {
+      "id": "i220400126",
+      "date": "2026-12-09",
+      "name": "Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 55.9,
+      "avg_watts": null,
+      "np_watts": 183,
+      "avg_hr": 153,
+      "max_hr": 178,
+      "tss": 33,
+      "ef": 1.2,
+      "decoupling": -3.3,
+      "eftp": null,
+      "ctl": 10.210315,
+      "atl": 13.490556,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 187
+        },
+        {
+          "id": "Z2",
+          "secs": 2853
+        },
+        {
+          "id": "Z3",
+          "secs": 287
+        },
+        {
+          "id": "Z4",
+          "secs": 26
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 22
+        }
+      ]
+    },
+    {
+      "id": "i219920019",
+      "date": "2026-12-08",
+      "name": "København Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 25.3,
+      "avg_watts": null,
+      "np_watts": 242,
+      "avg_hr": 165,
+      "max_hr": 190,
+      "tss": 26,
+      "ef": 1.47,
+      "decoupling": 1.4,
+      "eftp": null,
+      "ctl": 9.661192,
+      "atl": 10.494588,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 386
+        },
+        {
+          "id": "Z2",
+          "secs": 720
+        },
+        {
+          "id": "Z3",
+          "secs": 57
+        },
+        {
+          "id": "Z4",
+          "secs": 108
+        },
+        {
+          "id": "Z5",
+          "secs": 246
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 54
+        }
+      ]
+    },
+    {
+      "id": "i219030057",
+      "date": "2026-12-06",
+      "name": "Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 62.0,
+      "avg_watts": null,
+      "np_watts": 204,
+      "avg_hr": 167,
+      "max_hr": 182,
+      "tss": 46,
+      "ef": 1.22,
+      "decoupling": 1.1,
+      "eftp": null,
+      "ctl": 9.490808,
+      "atl": 9.359449,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 352
+        },
+        {
+          "id": "Z2",
+          "secs": 1902
+        },
+        {
+          "id": "Z3",
+          "secs": 1463
+        },
+        {
+          "id": "Z4",
+          "secs": 2
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 4
+        }
+      ]
+    },
+    {
+      "id": "i217308503",
+      "date": "2026-12-02",
+      "name": "København Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 39.5,
+      "avg_watts": null,
+      "np_watts": 174,
+      "avg_hr": 132,
+      "max_hr": 154,
+      "tss": 21,
+      "ef": 1.32,
+      "decoupling": -5.6,
+      "eftp": null,
+      "ctl": 9.24869,
+      "atl": 5.729996,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 1231
+        },
+        {
+          "id": "Z2",
+          "secs": 1137
+        },
+        {
+          "id": "Z3",
+          "secs": 0
+        },
+        {
+          "id": "Z4",
+          "secs": 0
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 0
+        }
+      ]
+    },
+    {
+      "id": "i216863049",
+      "date": "2026-12-01",
+      "name": "København Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 45.4,
+      "avg_watts": null,
+      "np_watts": 175,
+      "avg_hr": 149,
+      "max_hr": 159,
+      "tss": 25,
+      "ef": 1.17,
+      "decoupling": 8.6,
+      "eftp": null,
+      "ctl": 8.965539,
+      "atl": 3.385058,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 1168
+        },
+        {
+          "id": "Z2",
+          "secs": 1535
+        },
+        {
+          "id": "Z3",
+          "secs": 14
+        },
+        {
+          "id": "Z4",
+          "secs": 5
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 5
+        }
+      ]
+    },
+    {
+      "id": "i211639282",
+      "date": "2026-10-16",
+      "name": "Hillerød Cykling på vej",
+      "type": "Ride",
+      "duration_min": 124.2,
+      "avg_watts": null,
+      "np_watts": 248,
+      "avg_hr": 165,
+      "max_hr": 191,
+      "tss": 157,
+      "ef": 1.5,
+      "decoupling": 18.5,
+      "eftp": null,
+      "ctl": 25.047338,
+      "atl": 40.724113,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 2896
+        },
+        {
+          "id": "Z2",
+          "secs": 692
+        },
+        {
+          "id": "Z3",
+          "secs": 1024
+        },
+        {
+          "id": "Z4",
+          "secs": 1058
+        },
+        {
+          "id": "Z5",
+          "secs": 783
+        },
+        {
+          "id": "Z6",
+          "secs": 789
+        },
+        {
+          "id": "Z7",
+          "secs": 209
+        },
+        {
+          "id": "SS",
+          "secs": 964
+        }
+      ]
+    },
+    {
+      "id": "i197541673",
+      "date": "2026-10-15",
+      "name": "Gribskov Cykling på vej",
+      "type": "Ride",
+      "duration_min": 96.1,
+      "avg_watts": null,
+      "np_watts": 263,
+      "avg_hr": 168,
+      "max_hr": 194,
+      "tss": 136,
+      "ef": 1.57,
+      "decoupling": 6.2,
+      "eftp": null,
+      "ctl": 21.867908,
+      "atl": 22.868206,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 1504
+        },
+        {
+          "id": "Z2",
+          "secs": 761
+        },
+        {
+          "id": "Z3",
+          "secs": 868
+        },
+        {
+          "id": "Z4",
+          "secs": 994
+        },
+        {
+          "id": "Z5",
+          "secs": 883
+        },
+        {
+          "id": "Z6",
+          "secs": 663
+        },
+        {
+          "id": "Z7",
+          "secs": 91
+        },
+        {
+          "id": "SS",
+          "secs": 868
+        }
+      ]
+    },
+    {
+      "id": "i195203384",
+      "date": "2026-10-08",
+      "name": "Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 36.4,
+      "avg_watts": null,
+      "np_watts": 228,
+      "avg_hr": 157,
+      "max_hr": 179,
+      "tss": 33,
+      "ef": 1.45,
+      "decoupling": -19.1,
+      "eftp": null,
+      "ctl": 22.053703,
+      "atl": 12.948808,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 516
+        },
+        {
+          "id": "Z2",
+          "secs": 861
+        },
+        {
+          "id": "Z3",
+          "secs": 422
+        },
+        {
+          "id": "Z4",
+          "secs": 382
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 412
+        }
+      ]
+    },
+    {
+      "id": "i192880825",
+      "date": "2026-10-03",
+      "name": "København - 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 46.5,
+      "avg_watts": null,
+      "np_watts": 258,
+      "avg_hr": 165,
+      "max_hr": 185,
+      "tss": 55,
+      "ef": 1.56,
+      "decoupling": -5.6,
+      "eftp": null,
+      "ctl": 23.967216,
+      "atl": 17.477118,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 484
+        },
+        {
+          "id": "Z2",
+          "secs": 171
+        },
+        {
+          "id": "Z3",
+          "secs": 1885
+        },
+        {
+          "id": "Z4",
+          "secs": 247
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 2063
+        }
+      ]
+    },
+    {
+      "id": "i190519113",
+      "date": "2026-09-26",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 55.0,
+      "avg_watts": null,
+      "np_watts": 268,
+      "avg_hr": 164,
+      "max_hr": 191,
+      "tss": 70,
+      "ef": 1.63,
+      "decoupling": 17.1,
+      "eftp": null,
+      "ctl": 26.785172,
+      "atl": 27.605251,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 973
+        },
+        {
+          "id": "Z2",
+          "secs": 402
+        },
+        {
+          "id": "Z3",
+          "secs": 446
+        },
+        {
+          "id": "Z4",
+          "secs": 1045
+        },
+        {
+          "id": "Z5",
+          "secs": 435
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 1007
+        }
+      ]
+    },
+    {
+      "id": "i189667884",
+      "date": "2026-09-23",
+      "name": "København - ræs",
+      "type": "VirtualRide",
+      "duration_min": 39.1,
+      "avg_watts": null,
+      "np_watts": 260,
+      "avg_hr": 157,
+      "max_hr": 191,
+      "tss": 47,
+      "ef": 1.66,
+      "decoupling": -33.7,
+      "eftp": null,
+      "ctl": 26.999458,
+      "atl": 28.071243,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 787
+        },
+        {
+          "id": "Z2",
+          "secs": 390
+        },
+        {
+          "id": "Z3",
+          "secs": 380
+        },
+        {
+          "id": "Z4",
+          "secs": 424
+        },
+        {
+          "id": "Z5",
+          "secs": 249
+        },
+        {
+          "id": "Z6",
+          "secs": 114
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 381
+        }
+      ]
+    },
+    {
+      "id": "i187741659",
+      "date": "2026-09-17",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 64.9,
+      "avg_watts": null,
+      "np_watts": 248,
+      "avg_hr": 153,
+      "max_hr": 181,
+      "tss": 71,
+      "ef": 1.62,
+      "decoupling": 2.3,
+      "eftp": null,
+      "ctl": 28.660868,
+      "atl": 42.723885,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 1502
+        },
+        {
+          "id": "Z2",
+          "secs": 264
+        },
+        {
+          "id": "Z3",
+          "secs": 161
+        },
+        {
+          "id": "Z4",
+          "secs": 1966
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 1723
+        }
+      ]
+    },
+    {
+      "id": "i187419763",
+      "date": "2026-09-16",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 49.1,
+      "avg_watts": null,
+      "np_watts": 259,
+      "avg_hr": 166,
+      "max_hr": 185,
+      "tss": 58,
+      "ef": 1.56,
+      "decoupling": 8.0,
+      "eftp": null,
+      "ctl": 27.640696,
+      "atl": 38.381664,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 447
+        },
+        {
+          "id": "Z2",
+          "secs": 347
+        },
+        {
+          "id": "Z3",
+          "secs": 1329
+        },
+        {
+          "id": "Z4",
+          "secs": 822
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 1157
+        }
+      ]
+    },
+    {
+      "id": "i186720558",
+      "date": "2026-09-14",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 75.0,
+      "avg_watts": null,
+      "np_watts": 258,
+      "avg_hr": 166,
+      "max_hr": 189,
+      "tss": 88,
+      "ef": 1.55,
+      "decoupling": 5.7,
+      "eftp": null,
+      "ctl": 27.557564,
+      "atl": 40.800407,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 764
+        },
+        {
+          "id": "Z2",
+          "secs": 1528
+        },
+        {
+          "id": "Z3",
+          "secs": 540
+        },
+        {
+          "id": "Z4",
+          "secs": 1667
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 391
+        }
+      ]
+    },
+    {
+      "id": "i185873436",
+      "date": "2026-09-12",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 100.9,
+      "avg_watts": null,
+      "np_watts": 249,
+      "avg_hr": 177,
+      "max_hr": 189,
+      "tss": 111,
+      "ef": 1.41,
+      "decoupling": 26.4,
+      "eftp": null,
+      "ctl": 26.730103,
+      "atl": 38.704647,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 828
+        },
+        {
+          "id": "Z2",
+          "secs": 1344
+        },
+        {
+          "id": "Z3",
+          "secs": 3871
+        },
+        {
+          "id": "Z4",
+          "secs": 10
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 3202
+        }
+      ]
+    },
+    {
+      "id": "i185363168",
+      "date": "2026-09-10",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 38.1,
+      "avg_watts": null,
+      "np_watts": 238,
+      "avg_hr": 155,
+      "max_hr": 176,
+      "tss": 38,
+      "ef": 1.54,
+      "decoupling": -10.9,
+      "eftp": null,
+      "ctl": 25.294743,
+      "atl": 31.84141,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 529
+        },
+        {
+          "id": "Z2",
+          "secs": 29
+        },
+        {
+          "id": "Z3",
+          "secs": 1618
+        },
+        {
+          "id": "Z4",
+          "secs": 112
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 7
+        }
+      ]
+    },
+    {
+      "id": "i185030524",
+      "date": "2026-09-09",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 35.3,
+      "avg_watts": null,
+      "np_watts": 244,
+      "avg_hr": 155,
+      "max_hr": 173,
+      "tss": 37,
+      "ef": 1.57,
+      "decoupling": -13.0,
+      "eftp": null,
+      "ctl": 24.988605,
+      "atl": 30.895666,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 659
+        },
+        {
+          "id": "Z2",
+          "secs": 42
+        },
+        {
+          "id": "Z3",
+          "secs": 1418
+        },
+        {
+          "id": "Z4",
+          "secs": 0
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 1034
+        }
+      ]
+    },
+    {
+      "id": "i184689531",
+      "date": "2026-09-08",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 58.5,
+      "avg_watts": null,
+      "np_watts": 246,
+      "avg_hr": 168,
+      "max_hr": 180,
+      "tss": 63,
+      "ef": 1.46,
+      "decoupling": 14.5,
+      "eftp": null,
+      "ctl": 24.699188,
+      "atl": 29.958254,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 416
+        },
+        {
+          "id": "Z2",
+          "secs": 930
+        },
+        {
+          "id": "Z3",
+          "secs": 1383
+        },
+        {
+          "id": "Z4",
+          "secs": 784
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 1454
+        }
+      ]
+    },
+    {
+      "id": "i183827469",
+      "date": "2026-09-06",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 75.0,
+      "avg_watts": null,
+      "np_watts": 257,
+      "avg_hr": null,
+      "max_hr": null,
+      "tss": 88,
+      "ef": null,
+      "decoupling": null,
+      "eftp": null,
+      "ctl": 24.349218,
+      "atl": 28.70554,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 763
+        },
+        {
+          "id": "Z2",
+          "secs": 68
+        },
+        {
+          "id": "Z3",
+          "secs": 3363
+        },
+        {
+          "id": "Z4",
+          "secs": 238
+        },
+        {
+          "id": "Z5",
+          "secs": 27
+        },
+        {
+          "id": "Z6",
+          "secs": 38
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 3478
+        }
+      ]
+    },
+    {
+      "id": "i182435187",
+      "date": "2026-09-02",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 35.0,
+      "avg_watts": null,
+      "np_watts": 253,
+      "avg_hr": 173,
+      "max_hr": 186,
+      "tss": 40,
+      "ef": 1.46,
+      "decoupling": 1.7,
+      "eftp": null,
+      "ctl": 24.504833,
+      "atl": 30.087212,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 18
+        },
+        {
+          "id": "Z2",
+          "secs": 24
+        },
+        {
+          "id": "Z3",
+          "secs": 2056
+        },
+        {
+          "id": "Z4",
+          "secs": 0
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 308
+        }
+      ]
+    },
+    {
+      "id": "i182419688",
+      "date": "2026-09-02",
+      "name": "København - Kopi af Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 11.0,
+      "avg_watts": null,
+      "np_watts": 148,
+      "avg_hr": 147,
+      "max_hr": 154,
+      "tss": 4,
+      "ef": 1.01,
+      "decoupling": -1.4,
+      "eftp": null,
+      "ctl": 24.504833,
+      "atl": 30.087212,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 653
+        },
+        {
+          "id": "Z2",
+          "secs": 6
+        },
+        {
+          "id": "Z3",
+          "secs": 0
+        },
+        {
+          "id": "Z4",
+          "secs": 0
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 0
+        }
+      ]
+    },
+    {
+      "id": "i182038924",
+      "date": "2026-09-01",
+      "name": "København - Kopi af 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 83.9,
+      "avg_watts": null,
+      "np_watts": 233,
+      "avg_hr": 171,
+      "max_hr": 190,
+      "tss": 81,
+      "ef": 1.36,
+      "decoupling": 10.6,
+      "eftp": null,
+      "ctl": 24.035093,
+      "atl": 27.950695,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 1002
+        },
+        {
+          "id": "Z2",
+          "secs": 2393
+        },
+        {
+          "id": "Z3",
+          "secs": 1530
+        },
+        {
+          "id": "Z4",
+          "secs": 110
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 1290
+        }
+      ]
+    },
+    {
+      "id": "i181653791",
+      "date": "2026-08-31",
+      "name": "København - 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 41.5,
+      "avg_watts": null,
+      "np_watts": 249,
+      "avg_hr": 165,
+      "max_hr": 189,
+      "tss": 46,
+      "ef": 1.51,
+      "decoupling": -0.6,
+      "eftp": null,
+      "ctl": 22.66251,
+      "atl": 19.804178,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 649
+        },
+        {
+          "id": "Z2",
+          "secs": 758
+        },
+        {
+          "id": "Z3",
+          "secs": 31
+        },
+        {
+          "id": "Z4",
+          "secs": 1055
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 37
+        }
+      ]
+    },
+    {
+      "id": "i181053453",
+      "date": "2026-08-29",
+      "name": "København - 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 80.5,
+      "avg_watts": null,
+      "np_watts": 237,
+      "avg_hr": 173,
+      "max_hr": 193,
+      "tss": 80,
+      "ef": 1.37,
+      "decoupling": 5.5,
+      "eftp": null,
+      "ctl": 22.632696,
+      "atl": 18.20489,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 664
+        },
+        {
+          "id": "Z2",
+          "secs": 193
+        },
+        {
+          "id": "Z3",
+          "secs": 3973
+        },
+        {
+          "id": "Z4",
+          "secs": 0
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 0
+        }
+      ]
+    },
+    {
+      "id": "i178675861",
+      "date": "2026-08-22",
+      "name": "København - 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 39.0,
+      "avg_watts": null,
+      "np_watts": 241,
+      "avg_hr": 166,
+      "max_hr": 180,
+      "tss": 40,
+      "ef": 1.45,
+      "decoupling": 12.9,
+      "eftp": null,
+      "ctl": 24.513739,
+      "atl": 20.536953,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 407
+        },
+        {
+          "id": "Z2",
+          "secs": 413
+        },
+        {
+          "id": "Z3",
+          "secs": 1062
+        },
+        {
+          "id": "Z4",
+          "secs": 457
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 9
+        }
+      ]
+    },
+    {
+      "id": "i176166744",
+      "date": "2026-08-15",
+      "name": "Hillerød Cykling på vej",
+      "type": "Ride",
+      "duration_min": 97.3,
+      "avg_watts": null,
+      "np_watts": 251,
+      "avg_hr": 160,
+      "max_hr": 187,
+      "tss": 126,
+      "ef": 1.57,
+      "decoupling": 0.7,
+      "eftp": null,
+      "ctl": 27.847742,
+      "atl": 41.350693,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 2220
+        },
+        {
+          "id": "Z2",
+          "secs": 730
+        },
+        {
+          "id": "Z3",
+          "secs": 806
+        },
+        {
+          "id": "Z4",
+          "secs": 922
+        },
+        {
+          "id": "Z5",
+          "secs": 502
+        },
+        {
+          "id": "Z6",
+          "secs": 465
+        },
+        {
+          "id": "Z7",
+          "secs": 192
+        },
+        {
+          "id": "SS",
+          "secs": 797
+        }
+      ]
+    },
+    {
+      "id": "i176072737",
+      "date": "2026-08-15",
+      "name": "Hillerød Cykling på vej",
+      "type": "Ride",
+      "duration_min": 16.8,
+      "avg_watts": null,
+      "np_watts": 140,
+      "avg_hr": null,
+      "max_hr": null,
+      "tss": 7,
+      "ef": null,
+      "decoupling": null,
+      "eftp": null,
+      "ctl": 27.847742,
+      "atl": 41.350693,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 595
+        },
+        {
+          "id": "Z2",
+          "secs": 328
+        },
+        {
+          "id": "Z3",
+          "secs": 65
+        },
+        {
+          "id": "Z4",
+          "secs": 14
+        },
+        {
+          "id": "Z5",
+          "secs": 3
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 26
+        }
+      ]
+    },
+    {
+      "id": "i175562609",
+      "date": "2026-08-13",
+      "name": "København Cykling på vej",
+      "type": "Ride",
+      "duration_min": 178.8,
+      "avg_watts": null,
+      "np_watts": 209,
+      "avg_hr": 147,
+      "max_hr": 191,
+      "tss": 160,
+      "ef": 1.42,
+      "decoupling": 18.3,
+      "eftp": null,
+      "ctl": 25.924023,
+      "atl": 31.465292,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 5679
+        },
+        {
+          "id": "Z2",
+          "secs": 1831
+        },
+        {
+          "id": "Z3",
+          "secs": 1152
+        },
+        {
+          "id": "Z4",
+          "secs": 963
+        },
+        {
+          "id": "Z5",
+          "secs": 608
+        },
+        {
+          "id": "Z6",
+          "secs": 411
+        },
+        {
+          "id": "Z7",
+          "secs": 86
+        },
+        {
+          "id": "SS",
+          "secs": 931
+        }
+      ]
+    },
+    {
+      "id": "i172870773",
+      "date": "2026-08-05",
+      "name": "København - 50watt trin",
+      "type": "VirtualRide",
+      "duration_min": 38.2,
+      "avg_watts": null,
+      "np_watts": 266,
+      "avg_hr": 162,
+      "max_hr": 183,
+      "tss": 48,
+      "ef": 1.64,
+      "decoupling": 15.3,
+      "eftp": null,
+      "ctl": 26.80912,
+      "atl": 31.876913,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 345
+        },
+        {
+          "id": "Z2",
+          "secs": 587
+        },
+        {
+          "id": "Z3",
+          "secs": 9
+        },
+        {
+          "id": "Z4",
+          "secs": 1351
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 37
+        }
+      ]
+    },
+    {
+      "id": "i172514812",
+      "date": "2026-08-04",
+      "name": "København - Threshold",
+      "type": "VirtualRide",
+      "duration_min": 43.0,
+      "avg_watts": null,
+      "np_watts": 218,
+      "avg_hr": 142,
+      "max_hr": 177,
+      "tss": 36,
+      "ef": 1.54,
+      "decoupling": -12.8,
+      "eftp": null,
+      "ctl": 26.298521,
+      "atl": 29.400972,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 823
+        },
+        {
+          "id": "Z2",
+          "secs": 1303
+        },
+        {
+          "id": "Z3",
+          "secs": 10
+        },
+        {
+          "id": "Z4",
+          "secs": 441
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 10
+        }
+      ]
+    },
+    {
+      "id": "i171474974",
+      "date": "2026-08-01",
+      "name": "København Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 59.7,
+      "avg_watts": null,
+      "np_watts": 231,
+      "avg_hr": 163,
+      "max_hr": 180,
+      "tss": 56,
+      "ef": 1.42,
+      "decoupling": 19.4,
+      "eftp": null,
+      "ctl": 27.335968,
+      "atl": 37.775715,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 1002
+        },
+        {
+          "id": "Z2",
+          "secs": 1161
+        },
+        {
+          "id": "Z3",
+          "secs": 744
+        },
+        {
+          "id": "Z4",
+          "secs": 676
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 612
+        }
+      ]
+    },
+    {
+      "id": "i170509919",
+      "date": "2026-07-29",
+      "name": "København Cykling på vej",
+      "type": "Ride",
+      "duration_min": 123.2,
+      "avg_watts": null,
+      "np_watts": 240,
+      "avg_hr": 146,
+      "max_hr": 189,
+      "tss": 146,
+      "ef": 1.64,
+      "decoupling": -10.9,
+      "eftp": null,
+      "ctl": 27.94482,
+      "atl": 46.544456,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 3484
+        },
+        {
+          "id": "Z2",
+          "secs": 1469
+        },
+        {
+          "id": "Z3",
+          "secs": 872
+        },
+        {
+          "id": "Z4",
+          "secs": 604
+        },
+        {
+          "id": "Z5",
+          "secs": 402
+        },
+        {
+          "id": "Z6",
+          "secs": 355
+        },
+        {
+          "id": "Z7",
+          "secs": 208
+        },
+        {
+          "id": "SS",
+          "secs": 629
+        }
+      ]
+    },
+    {
+      "id": "i169366336",
+      "date": "2026-07-26",
+      "name": "København Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 170.8,
+      "avg_watts": null,
+      "np_watts": 218,
+      "avg_hr": 154,
+      "max_hr": 182,
+      "tss": 144,
+      "ef": 1.42,
+      "decoupling": 11.5,
+      "eftp": null,
+      "ctl": 26.32442,
+      "atl": 41.613453,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 4779
+        },
+        {
+          "id": "Z2",
+          "secs": 2176
+        },
+        {
+          "id": "Z3",
+          "secs": 1431
+        },
+        {
+          "id": "Z4",
+          "secs": 975
+        },
+        {
+          "id": "Z5",
+          "secs": 491
+        },
+        {
+          "id": "Z6",
+          "secs": 329
+        },
+        {
+          "id": "Z7",
+          "secs": 65
+        },
+        {
+          "id": "SS",
+          "secs": 1086
+        }
+      ]
+    },
+    {
+      "id": "i169302280",
+      "date": "2026-07-25",
+      "name": "København Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 7.2,
+      "avg_watts": null,
+      "np_watts": 13,
+      "avg_hr": 127,
+      "max_hr": 153,
+      "tss": 0,
+      "ef": 0.1,
+      "decoupling": null,
+      "eftp": null,
+      "ctl": 23.489,
+      "atl": 25.890465,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 609
+        },
+        {
+          "id": "Z2",
+          "secs": 0
+        },
+        {
+          "id": "Z3",
+          "secs": 0
+        },
+        {
+          "id": "Z4",
+          "secs": 0
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 0
+        }
+      ]
+    },
+    {
+      "id": "i167725714",
+      "date": "2026-07-21",
+      "name": "Hillerød Cykling på vej",
+      "type": "Ride",
+      "duration_min": 74.9,
+      "avg_watts": null,
+      "np_watts": 273,
+      "avg_hr": 166,
+      "max_hr": 187,
+      "tss": 115,
+      "ef": 1.64,
+      "decoupling": 0.5,
+      "eftp": null,
+      "ctl": 25.836039,
+      "atl": 45.846706,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 1494
+        },
+        {
+          "id": "Z2",
+          "secs": 378
+        },
+        {
+          "id": "Z3",
+          "secs": 522
+        },
+        {
+          "id": "Z4",
+          "secs": 637
+        },
+        {
+          "id": "Z5",
+          "secs": 508
+        },
+        {
+          "id": "Z6",
+          "secs": 563
+        },
+        {
+          "id": "Z7",
+          "secs": 391
+        },
+        {
+          "id": "SS",
+          "secs": 571
+        }
+      ]
+    },
+    {
+      "id": "i166818386",
+      "date": "2026-07-18",
+      "name": "København Cykling på vej",
+      "type": "Ride",
+      "duration_min": 182.8,
+      "avg_watts": null,
+      "np_watts": 208,
+      "avg_hr": 141,
+      "max_hr": 172,
+      "tss": 162,
+      "ef": 1.48,
+      "decoupling": 9.3,
+      "eftp": null,
+      "ctl": 24.842882,
+      "atl": 46.877235,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 4122
+        },
+        {
+          "id": "Z2",
+          "secs": 2704
+        },
+        {
+          "id": "Z3",
+          "secs": 2328
+        },
+        {
+          "id": "Z4",
+          "secs": 1060
+        },
+        {
+          "id": "Z5",
+          "secs": 474
+        },
+        {
+          "id": "Z6",
+          "secs": 231
+        },
+        {
+          "id": "Z7",
+          "secs": 51
+        },
+        {
+          "id": "SS",
+          "secs": 1412
+        }
+      ]
+    },
+    {
+      "id": "i166770303",
+      "date": "2026-07-12",
+      "name": "Ballerup Cykling på vej",
+      "type": "Ride",
+      "duration_min": 41.4,
+      "avg_watts": null,
+      "np_watts": 194,
+      "avg_hr": 154,
+      "max_hr": 184,
+      "tss": 32,
+      "ef": 1.26,
+      "decoupling": 29.9,
+      "eftp": null,
+      "ctl": 24.260967,
+      "atl": 59.644382,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 1401
+        },
+        {
+          "id": "Z2",
+          "secs": 237
+        },
+        {
+          "id": "Z3",
+          "secs": 286
+        },
+        {
+          "id": "Z4",
+          "secs": 291
+        },
+        {
+          "id": "Z5",
+          "secs": 137
+        },
+        {
+          "id": "Z6",
+          "secs": 99
+        },
+        {
+          "id": "Z7",
+          "secs": 33
+        },
+        {
+          "id": "SS",
+          "secs": 293
+        }
+      ]
+    },
+    {
+      "id": "i164997364",
+      "date": "2026-07-12",
+      "name": "København Cykling på vej",
+      "type": "Ride",
+      "duration_min": 107.7,
+      "avg_watts": null,
+      "np_watts": 235,
+      "avg_hr": 165,
+      "max_hr": 192,
+      "tss": 122,
+      "ef": 1.42,
+      "decoupling": 12.4,
+      "eftp": null,
+      "ctl": 24.260967,
+      "atl": 59.644382,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 2845
+        },
+        {
+          "id": "Z2",
+          "secs": 901
+        },
+        {
+          "id": "Z3",
+          "secs": 945
+        },
+        {
+          "id": "Z4",
+          "secs": 694
+        },
+        {
+          "id": "Z5",
+          "secs": 501
+        },
+        {
+          "id": "Z6",
+          "secs": 427
+        },
+        {
+          "id": "Z7",
+          "secs": 150
+        },
+        {
+          "id": "SS",
+          "secs": 710
+        }
+      ]
+    },
+    {
+      "id": "i163850585",
+      "date": "2026-07-08",
+      "name": "Hillerød Cykling på vej",
+      "type": "Ride",
+      "duration_min": 122.2,
+      "avg_watts": null,
+      "np_watts": 250,
+      "avg_hr": 170,
+      "max_hr": 189,
+      "tss": 157,
+      "ef": 1.47,
+      "decoupling": 9.9,
+      "eftp": null,
+      "ctl": 22.699732,
+      "atl": 69.315254,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 2433
+        },
+        {
+          "id": "Z2",
+          "secs": 756
+        },
+        {
+          "id": "Z3",
+          "secs": 1016
+        },
+        {
+          "id": "Z4",
+          "secs": 1131
+        },
+        {
+          "id": "Z5",
+          "secs": 862
+        },
+        {
+          "id": "Z6",
+          "secs": 880
+        },
+        {
+          "id": "Z7",
+          "secs": 252
+        },
+        {
+          "id": "SS",
+          "secs": 981
+        }
+      ]
+    },
+    {
+      "id": "i163853752",
+      "date": "2026-07-08",
+      "name": "Hillerød Cykling",
+      "type": "Ride",
+      "duration_min": 129.8,
+      "avg_watts": null,
+      "np_watts": null,
+      "avg_hr": 166,
+      "max_hr": 189,
+      "tss": 169,
+      "ef": null,
+      "decoupling": null,
+      "eftp": null,
+      "ctl": 22.699732,
+      "atl": 69.315254,
+      "zone_times": []
+    },
+    {
+      "id": "i162859889",
+      "date": "2026-07-05",
+      "name": "København Cykling på vej",
+      "type": "Ride",
+      "duration_min": 153.3,
+      "avg_watts": null,
+      "np_watts": 229,
+      "avg_hr": 158,
+      "max_hr": 192,
+      "tss": 165,
+      "ef": 1.45,
+      "decoupling": 10.5,
+      "eftp": null,
+      "ctl": 16.142307,
+      "atl": 39.784924,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 3444
+        },
+        {
+          "id": "Z2",
+          "secs": 1886
+        },
+        {
+          "id": "Z3",
+          "secs": 1832
+        },
+        {
+          "id": "Z4",
+          "secs": 1069
+        },
+        {
+          "id": "Z5",
+          "secs": 546
+        },
+        {
+          "id": "Z6",
+          "secs": 294
+        },
+        {
+          "id": "Z7",
+          "secs": 125
+        },
+        {
+          "id": "SS",
+          "secs": 1255
+        }
+      ]
+    },
+    {
+      "id": "i161571094",
+      "date": "2026-06-30",
+      "name": "København Indendørs cykling",
+      "type": "Ride",
+      "duration_min": 153.4,
+      "avg_watts": null,
+      "np_watts": 238,
+      "avg_hr": 163,
+      "max_hr": 183,
+      "tss": 154,
+      "ef": 1.46,
+      "decoupling": 2.7,
+      "eftp": null,
+      "ctl": 13.810104,
+      "atl": 36.400944,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 3166
+        },
+        {
+          "id": "Z2",
+          "secs": 2025
+        },
+        {
+          "id": "Z3",
+          "secs": 1929
+        },
+        {
+          "id": "Z4",
+          "secs": 1038
+        },
+        {
+          "id": "Z5",
+          "secs": 516
+        },
+        {
+          "id": "Z6",
+          "secs": 426
+        },
+        {
+          "id": "Z7",
+          "secs": 104
+        },
+        {
+          "id": "SS",
+          "secs": 1377
+        }
+      ]
+    },
+    {
+      "id": "i160790192",
+      "date": "2026-06-27",
+      "name": "Hillerød Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 115.8,
+      "avg_watts": null,
+      "np_watts": 238,
+      "avg_hr": null,
+      "max_hr": null,
+      "tss": 116,
+      "ef": null,
+      "decoupling": null,
+      "eftp": null,
+      "ctl": 10.940986,
+      "atl": 24.407719,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 2743
+        },
+        {
+          "id": "Z2",
+          "secs": 1184
+        },
+        {
+          "id": "Z3",
+          "secs": 1303
+        },
+        {
+          "id": "Z4",
+          "secs": 864
+        },
+        {
+          "id": "Z5",
+          "secs": 399
+        },
+        {
+          "id": "Z6",
+          "secs": 376
+        },
+        {
+          "id": "Z7",
+          "secs": 80
+        },
+        {
+          "id": "SS",
+          "secs": 1012
+        }
+      ]
+    },
+    {
+      "id": "i159949211",
+      "date": "2026-06-24",
+      "name": "Hillerød Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 103.0,
+      "avg_watts": null,
+      "np_watts": 238,
+      "avg_hr": null,
+      "max_hr": null,
+      "tss": 103,
+      "ef": null,
+      "decoupling": null,
+      "eftp": null,
+      "ctl": 8.819707,
+      "atl": 13.762691,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 3033
+        },
+        {
+          "id": "Z2",
+          "secs": 1104
+        },
+        {
+          "id": "Z3",
+          "secs": 700
+        },
+        {
+          "id": "Z4",
+          "secs": 481
+        },
+        {
+          "id": "Z5",
+          "secs": 332
+        },
+        {
+          "id": "Z6",
+          "secs": 401
+        },
+        {
+          "id": "Z7",
+          "secs": 129
+        },
+        {
+          "id": "SS",
+          "secs": 514
+        }
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "week": 1,
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-04",
+      "block": "Blok 1: Genopstart & Base",
+      "type": "build",
+      "note": "Blid genopstart efter 1,5 mdr. pause. Fokus på kadence og sadelkomfort.",
+      "total_hours": 10.0,
+      "workouts": [
+        {
+          "id": "w1-mon",
+          "day": "Mandag",
+          "date": "2026-11-30",
+          "title": "Uge 1 Man: Aerob Z2 + Kadence",
+          "duration_min": 120,
+          "focus": "Aerob Base & Teknik",
+          "metric": "Kadence 95-105 rpm",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Z2 + 5x2m høj kadence",
+              "duration_min": 95,
+              "pct_ftp": 65,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n5x\n- 2m 65% 100rpm\n- 8m 65% 85rpm\n\n- 45m 65%\n- 10m 52%"
+        },
+        {
+          "id": "w1-tue",
+          "day": "Tirsdag",
+          "date": "2026-12-01",
+          "title": "Uge 1 Tir: Sweet Spot (3x12m)",
+          "duration_min": 120,
+          "focus": "Sweet Spot (88-92%)",
+          "metric": "TTE / Tid i zone",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Sweet Spot 3x12m",
+              "duration_min": 36,
+              "pct_ftp": 90,
+              "zone": "Z3"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 59,
+              "pct_ftp": 65,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 60%\n\n3x\n- 12m 90%\n- 5m 60%\n\n- 44m 65%\n- 10m 52%"
+        },
+        {
+          "id": "w1-wed",
+          "day": "Onsdag",
+          "date": "2026-12-02",
+          "title": "Uge 1 Ons: Fast Z2 Watt-anker (65%)",
+          "duration_min": 120,
+          "focus": "Reference-pas",
+          "metric": "EF (NP/Puls) & Pw:Hr",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Stabilt Watt-anker (65%)",
+              "duration_min": 100,
+              "pct_ftp": 65,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 58%\n- 100m 65%\n- 10m 52%"
+        },
+        {
+          "id": "w1-thu",
+          "day": "Torsdag",
+          "date": "2026-12-03",
+          "title": "Uge 1 Tor: 3x10m",
+          "duration_min": 120,
+          "focus": "VO2max / Tærskel",
+          "metric": "Gns. Watt & HRR (60s)",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 20,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Intervaller 3x10m",
+              "duration_min": 30,
+              "pct_ftp": 93,
+              "zone": "Z4"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 60,
+              "pct_ftp": 65,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 20m 60%\n\n3x\n- 10m 93%\n- 5m 55%\n\n- 45m 65%\n- 10m 52%"
+        },
+        {
+          "id": "w1-fri",
+          "day": "Fredag",
+          "date": "2026-12-04",
+          "title": "Uge 1 Fre: Lang Aerob / FatMax",
+          "duration_min": 120,
+          "focus": "Udholdenhed",
+          "metric": "Stabilitet før weekend",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Lang Z2",
+              "duration_min": 100,
+              "pct_ftp": 61,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 100m 61%\n- 10m 50%"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-11",
+      "block": "Blok 1: Genopstart & Base",
+      "type": "build",
+      "note": "Øger Sweet Spot og sub-tærskel volumen stille og roligt.",
+      "total_hours": 10.0,
+      "workouts": [
+        {
+          "id": "w2-mon",
+          "day": "Mandag",
+          "date": "2026-12-07",
+          "title": "Uge 2 Man: Aerob Z2 + Kadence",
+          "duration_min": 120,
+          "focus": "Aerob Base & Teknik",
+          "metric": "Kadence 95-105 rpm",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Z2 + 5x2m høj kadence",
+              "duration_min": 95,
+              "pct_ftp": 67,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n5x\n- 2m 67% 100rpm\n- 8m 67% 85rpm\n\n- 45m 67%\n- 10m 52%"
+        },
+        {
+          "id": "w2-tue",
+          "day": "Tirsdag",
+          "date": "2026-12-08",
+          "title": "Uge 2 Tir: Sweet Spot (3x15m)",
+          "duration_min": 120,
+          "focus": "Sweet Spot (88-92%)",
+          "metric": "TTE / Tid i zone",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Sweet Spot 3x15m",
+              "duration_min": 45,
+              "pct_ftp": 90,
+              "zone": "Z3"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 50,
+              "pct_ftp": 67,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 60%\n\n3x\n- 15m 90%\n- 5m 60%\n\n- 35m 67%\n- 10m 52%"
+        },
+        {
+          "id": "w2-wed",
+          "day": "Onsdag",
+          "date": "2026-12-09",
+          "title": "Uge 2 Ons: Fast Z2 Watt-anker (67%)",
+          "duration_min": 120,
+          "focus": "Reference-pas",
+          "metric": "EF (NP/Puls) & Pw:Hr",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Stabilt Watt-anker (67%)",
+              "duration_min": 100,
+              "pct_ftp": 67,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 58%\n- 100m 67%\n- 10m 52%"
+        },
+        {
+          "id": "w2-thu",
+          "day": "Torsdag",
+          "date": "2026-12-10",
+          "title": "Uge 2 Tor: 4x10m",
+          "duration_min": 120,
+          "focus": "VO2max / Tærskel",
+          "metric": "Gns. Watt & HRR (60s)",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 20,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Intervaller 4x10m",
+              "duration_min": 40,
+              "pct_ftp": 93,
+              "zone": "Z4"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 50,
+              "pct_ftp": 67,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 20m 60%\n\n4x\n- 10m 93%\n- 5m 55%\n\n- 30m 67%\n- 10m 52%"
+        },
+        {
+          "id": "w2-fri",
+          "day": "Fredag",
+          "date": "2026-12-11",
+          "title": "Uge 2 Fre: Lang Aerob / FatMax",
+          "duration_min": 120,
+          "focus": "Udholdenhed",
+          "metric": "Stabilitet før weekend",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Lang Z2",
+              "duration_min": 100,
+              "pct_ftp": 63,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 100m 63%\n- 10m 50%"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-18",
+      "block": "Blok 1: Genopstart & Base",
+      "type": "build",
+      "note": "Sidste opbygningsuge før jule-restitution.",
+      "total_hours": 10.0,
+      "workouts": [
+        {
+          "id": "w3-mon",
+          "day": "Mandag",
+          "date": "2026-12-14",
+          "title": "Uge 3 Man: Aerob Z2 + Kadence",
+          "duration_min": 120,
+          "focus": "Aerob Base & Teknik",
+          "metric": "Kadence 95-105 rpm",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Z2 + 5x2m høj kadence",
+              "duration_min": 95,
+              "pct_ftp": 68,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n5x\n- 2m 68% 100rpm\n- 8m 68% 85rpm\n\n- 45m 68%\n- 10m 52%"
+        },
+        {
+          "id": "w3-tue",
+          "day": "Tirsdag",
+          "date": "2026-12-15",
+          "title": "Uge 3 Tir: Sweet Spot (3x18m)",
+          "duration_min": 120,
+          "focus": "Sweet Spot (88-92%)",
+          "metric": "TTE / Tid i zone",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Sweet Spot 3x18m",
+              "duration_min": 54,
+              "pct_ftp": 90,
+              "zone": "Z3"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 41,
+              "pct_ftp": 68,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 60%\n\n3x\n- 18m 90%\n- 5m 60%\n\n- 26m 68%\n- 10m 52%"
+        },
+        {
+          "id": "w3-wed",
+          "day": "Onsdag",
+          "date": "2026-12-16",
+          "title": "Uge 3 Ons: Fast Z2 Watt-anker (68%)",
+          "duration_min": 120,
+          "focus": "Reference-pas",
+          "metric": "EF (NP/Puls) & Pw:Hr",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Stabilt Watt-anker (68%)",
+              "duration_min": 100,
+              "pct_ftp": 68,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 58%\n- 100m 68%\n- 10m 52%"
+        },
+        {
+          "id": "w3-thu",
+          "day": "Torsdag",
+          "date": "2026-12-17",
+          "title": "Uge 3 Tor: 3x15m",
+          "duration_min": 120,
+          "focus": "VO2max / Tærskel",
+          "metric": "Gns. Watt & HRR (60s)",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 20,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Intervaller 3x15m",
+              "duration_min": 45,
+              "pct_ftp": 93,
+              "zone": "Z4"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 45,
+              "pct_ftp": 68,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 20m 60%\n\n3x\n- 15m 93%\n- 5m 55%\n\n- 30m 68%\n- 10m 52%"
+        },
+        {
+          "id": "w3-fri",
+          "day": "Fredag",
+          "date": "2026-12-18",
+          "title": "Uge 3 Fre: Lang Aerob / FatMax",
+          "duration_min": 120,
+          "focus": "Udholdenhed",
+          "metric": "Stabilitet før weekend",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Lang Z2",
+              "duration_min": 100,
+              "pct_ftp": 64,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 100m 64%\n- 10m 50%"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "start_date": "2026-12-21",
+      "end_date": "2026-12-25",
+      "block": "Blok 1: Jul & Restitution",
+      "type": "recovery",
+      "note": "Jule-restitutionsuge! ~60% volumen, rolige Z1/Z2-pas og god tid til julen.",
+      "total_hours": 4.9,
+      "workouts": [
+        {
+          "id": "w4-mon",
+          "day": "Mandag",
+          "date": "2026-12-21",
+          "title": "Uge 4 Man: Rolig Z1/Z2 Restitution",
+          "duration_min": 60,
+          "focus": "Restitution",
+          "metric": "Lav puls",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Rolig Z2",
+              "duration_min": 40,
+              "pct_ftp": 60,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 40m 60%\n- 10m 50%"
+        },
+        {
+          "id": "w4-tue",
+          "day": "Tirsdag",
+          "date": "2026-12-22",
+          "title": "Uge 4 Tir: Z2 + Korte Åbnere",
+          "duration_min": 70,
+          "focus": "Vedligehold",
+          "metric": "Friskhed",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "3x (1m 95% + 4m 60%)",
+              "duration_min": 15,
+              "pct_ftp": 75,
+              "zone": "Z3"
+            },
+            {
+              "label": "Rolig Z2",
+              "duration_min": 30,
+              "pct_ftp": 62,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n3x\n- 1m 95%\n- 4m 60%\n\n- 30m 62%\n- 10m 50%"
+        },
+        {
+          "id": "w4-wed",
+          "day": "Onsdag",
+          "date": "2026-12-23",
+          "title": "Uge 4 Ons: Let Z2",
+          "duration_min": 60,
+          "focus": "Restitution",
+          "metric": "EF / Puls",
+          "blocks": [
+            {
+              "label": "Rolig Z2",
+              "duration_min": 60,
+              "pct_ftp": 60,
+              "zone": "Z2"
+            }
+          ],
+          "intervals_text": "- 60m 60%"
+        },
+        {
+          "id": "w4-thu",
+          "day": "Torsdag",
+          "date": "2026-12-24",
+          "title": "Uge 4 Tor: Fri / Let Spin (Juleaften i uge 4)",
+          "duration_min": 45,
+          "focus": "Aktiv Restitution",
+          "metric": "Overskud",
+          "blocks": [
+            {
+              "label": "Let spin Z1",
+              "duration_min": 45,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 45m 55%"
+        },
+        {
+          "id": "w4-fri",
+          "day": "Fredag",
+          "date": "2026-12-25",
+          "title": "Uge 4 Fre: Rolig Z2",
+          "duration_min": 60,
+          "focus": "Restitution",
+          "metric": "Klar til ny blok",
+          "blocks": [
+            {
+              "label": "Rolig Z2",
+              "duration_min": 60,
+              "pct_ftp": 62,
+              "zone": "Z2"
+            }
+          ],
+          "intervals_text": "- 60m 62%"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "start_date": "2026-12-28",
+      "end_date": "2027-01-01",
+      "block": "Blok 2: Aerob Volumen & Sweet Spot",
+      "type": "build",
+      "note": "Vi introducerer 1x ugentligt VO2max-vedligehold om torsdagen.",
+      "total_hours": 10.0,
+      "workouts": [
+        {
+          "id": "w5-mon",
+          "day": "Mandag",
+          "date": "2026-12-28",
+          "title": "Uge 5 Man: Aerob Z2 + Kadence",
+          "duration_min": 120,
+          "focus": "Aerob Base & Teknik",
+          "metric": "Kadence 95-105 rpm",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Z2 + 5x2m høj kadence",
+              "duration_min": 95,
+              "pct_ftp": 68,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n5x\n- 2m 68% 100rpm\n- 8m 68% 85rpm\n\n- 45m 68%\n- 10m 52%"
+        },
+        {
+          "id": "w5-tue",
+          "day": "Tirsdag",
+          "date": "2026-12-29",
+          "title": "Uge 5 Tir: Sweet Spot (3x20m)",
+          "duration_min": 120,
+          "focus": "Sweet Spot (88-92%)",
+          "metric": "TTE / Tid i zone",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Sweet Spot 3x20m",
+              "duration_min": 60,
+              "pct_ftp": 90,
+              "zone": "Z3"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 35,
+              "pct_ftp": 68,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 60%\n\n3x\n- 20m 90%\n- 5m 60%\n\n- 20m 68%\n- 10m 52%"
+        },
+        {
+          "id": "w5-wed",
+          "day": "Onsdag",
+          "date": "2026-12-30",
+          "title": "Uge 5 Ons: Fast Z2 Watt-anker (68%)",
+          "duration_min": 120,
+          "focus": "Reference-pas",
+          "metric": "EF (NP/Puls) & Pw:Hr",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Stabilt Watt-anker (68%)",
+              "duration_min": 100,
+              "pct_ftp": 68,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 58%\n- 100m 68%\n- 10m 52%"
+        },
+        {
+          "id": "w5-thu",
+          "day": "Torsdag",
+          "date": "2026-12-31",
+          "title": "Uge 5 Tor: 4x4m VO2",
+          "duration_min": 120,
+          "focus": "VO2max / Tærskel",
+          "metric": "Gns. Watt & HRR (60s)",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 20,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Intervaller 4x4m VO2",
+              "duration_min": 16,
+              "pct_ftp": 112,
+              "zone": "Z5"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 74,
+              "pct_ftp": 68,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 20m 60%\n\n4x\n- 4m 112%\n- 4m 55%\n\n- 58m 68%\n- 10m 52%"
+        },
+        {
+          "id": "w5-fri",
+          "day": "Fredag",
+          "date": "2027-01-01",
+          "title": "Uge 5 Fre: Lang Aerob / FatMax",
+          "duration_min": 120,
+          "focus": "Udholdenhed",
+          "metric": "Stabilitet før weekend",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Lang Z2",
+              "duration_min": 100,
+              "pct_ftp": 64,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 100m 64%\n- 10m 50%"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "start_date": "2027-01-04",
+      "end_date": "2027-01-08",
+      "block": "Blok 2: Aerob Volumen & Sweet Spot",
+      "type": "build",
+      "note": "Længere Sweet Spot blokke. Hold øje med EF og Pw:Hr om onsdagen.",
+      "total_hours": 10.0,
+      "workouts": [
+        {
+          "id": "w6-mon",
+          "day": "Mandag",
+          "date": "2027-01-04",
+          "title": "Uge 6 Man: Aerob Z2 + Kadence",
+          "duration_min": 120,
+          "focus": "Aerob Base & Teknik",
+          "metric": "Kadence 95-105 rpm",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Z2 + 5x2m høj kadence",
+              "duration_min": 95,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n5x\n- 2m 70% 100rpm\n- 8m 70% 85rpm\n\n- 45m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w6-tue",
+          "day": "Tirsdag",
+          "date": "2027-01-05",
+          "title": "Uge 6 Tir: Sweet Spot (2x30m)",
+          "duration_min": 120,
+          "focus": "Sweet Spot (88-92%)",
+          "metric": "TTE / Tid i zone",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Sweet Spot 2x30m",
+              "duration_min": 60,
+              "pct_ftp": 90,
+              "zone": "Z3"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 35,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 60%\n\n2x\n- 30m 90%\n- 5m 60%\n\n- 25m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w6-wed",
+          "day": "Onsdag",
+          "date": "2027-01-06",
+          "title": "Uge 6 Ons: Fast Z2 Watt-anker (70%)",
+          "duration_min": 120,
+          "focus": "Reference-pas",
+          "metric": "EF (NP/Puls) & Pw:Hr",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Stabilt Watt-anker (70%)",
+              "duration_min": 100,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 58%\n- 100m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w6-thu",
+          "day": "Torsdag",
+          "date": "2027-01-07",
+          "title": "Uge 6 Tor: 4x4m VO2",
+          "duration_min": 120,
+          "focus": "VO2max / Tærskel",
+          "metric": "Gns. Watt & HRR (60s)",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 20,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Intervaller 4x4m VO2",
+              "duration_min": 16,
+              "pct_ftp": 112,
+              "zone": "Z5"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 74,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 20m 60%\n\n4x\n- 4m 112%\n- 4m 55%\n\n- 58m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w6-fri",
+          "day": "Fredag",
+          "date": "2027-01-08",
+          "title": "Uge 6 Fre: Lang Aerob / FatMax",
+          "duration_min": 120,
+          "focus": "Udholdenhed",
+          "metric": "Stabilitet før weekend",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Lang Z2",
+              "duration_min": 100,
+              "pct_ftp": 66,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 100m 66%\n- 10m 50%"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "start_date": "2027-01-11",
+      "end_date": "2027-01-15",
+      "block": "Blok 2: Aerob Volumen & Sweet Spot",
+      "type": "build",
+      "note": "Høj aerob belastning før næste deload.",
+      "total_hours": 10.0,
+      "workouts": [
+        {
+          "id": "w7-mon",
+          "day": "Mandag",
+          "date": "2027-01-11",
+          "title": "Uge 7 Man: Aerob Z2 + Kadence",
+          "duration_min": 120,
+          "focus": "Aerob Base & Teknik",
+          "metric": "Kadence 95-105 rpm",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Z2 + 5x2m høj kadence",
+              "duration_min": 95,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n5x\n- 2m 70% 100rpm\n- 8m 70% 85rpm\n\n- 45m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w7-tue",
+          "day": "Tirsdag",
+          "date": "2027-01-12",
+          "title": "Uge 7 Tir: Sweet Spot (2x35m)",
+          "duration_min": 120,
+          "focus": "Sweet Spot (88-92%)",
+          "metric": "TTE / Tid i zone",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Sweet Spot 2x35m",
+              "duration_min": 70,
+              "pct_ftp": 90,
+              "zone": "Z3"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 25,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 60%\n\n2x\n- 35m 90%\n- 5m 60%\n\n- 15m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w7-wed",
+          "day": "Onsdag",
+          "date": "2027-01-13",
+          "title": "Uge 7 Ons: Fast Z2 Watt-anker (70%)",
+          "duration_min": 120,
+          "focus": "Reference-pas",
+          "metric": "EF (NP/Puls) & Pw:Hr",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Stabilt Watt-anker (70%)",
+              "duration_min": 100,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 58%\n- 100m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w7-thu",
+          "day": "Torsdag",
+          "date": "2027-01-14",
+          "title": "Uge 7 Tor: 5x4m VO2",
+          "duration_min": 120,
+          "focus": "VO2max / Tærskel",
+          "metric": "Gns. Watt & HRR (60s)",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 20,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Intervaller 5x4m VO2",
+              "duration_min": 20,
+              "pct_ftp": 112,
+              "zone": "Z5"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 70,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 20m 60%\n\n5x\n- 4m 112%\n- 4m 55%\n\n- 50m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w7-fri",
+          "day": "Fredag",
+          "date": "2027-01-15",
+          "title": "Uge 7 Fre: Lang Aerob / FatMax",
+          "duration_min": 120,
+          "focus": "Udholdenhed",
+          "metric": "Stabilitet før weekend",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Lang Z2",
+              "duration_min": 100,
+              "pct_ftp": 66,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 100m 66%\n- 10m 50%"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "start_date": "2027-01-18",
+      "end_date": "2027-01-22",
+      "block": "Blok 2: Restitution",
+      "type": "recovery",
+      "note": "Restitutionsuge – lad kroppen absorbere træningen.",
+      "total_hours": 4.9,
+      "workouts": [
+        {
+          "id": "w8-mon",
+          "day": "Mandag",
+          "date": "2027-01-18",
+          "title": "Uge 8 Man: Rolig Z1/Z2 Restitution",
+          "duration_min": 60,
+          "focus": "Restitution",
+          "metric": "Lav puls",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Rolig Z2",
+              "duration_min": 40,
+              "pct_ftp": 60,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 40m 60%\n- 10m 50%"
+        },
+        {
+          "id": "w8-tue",
+          "day": "Tirsdag",
+          "date": "2027-01-19",
+          "title": "Uge 8 Tir: Z2 + Korte Åbnere",
+          "duration_min": 70,
+          "focus": "Vedligehold",
+          "metric": "Friskhed",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "3x (1m 95% + 4m 60%)",
+              "duration_min": 15,
+              "pct_ftp": 75,
+              "zone": "Z3"
+            },
+            {
+              "label": "Rolig Z2",
+              "duration_min": 30,
+              "pct_ftp": 62,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n3x\n- 1m 95%\n- 4m 60%\n\n- 30m 62%\n- 10m 50%"
+        },
+        {
+          "id": "w8-wed",
+          "day": "Onsdag",
+          "date": "2027-01-20",
+          "title": "Uge 8 Ons: Let Z2",
+          "duration_min": 60,
+          "focus": "Restitution",
+          "metric": "EF / Puls",
+          "blocks": [
+            {
+              "label": "Rolig Z2",
+              "duration_min": 60,
+              "pct_ftp": 60,
+              "zone": "Z2"
+            }
+          ],
+          "intervals_text": "- 60m 60%"
+        },
+        {
+          "id": "w8-thu",
+          "day": "Torsdag",
+          "date": "2027-01-21",
+          "title": "Uge 8 Tor: Fri / Let Spin (Juleaften i uge 4)",
+          "duration_min": 45,
+          "focus": "Aktiv Restitution",
+          "metric": "Overskud",
+          "blocks": [
+            {
+              "label": "Let spin Z1",
+              "duration_min": 45,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 45m 55%"
+        },
+        {
+          "id": "w8-fri",
+          "day": "Fredag",
+          "date": "2027-01-22",
+          "title": "Uge 8 Fre: Rolig Z2",
+          "duration_min": 60,
+          "focus": "Restitution",
+          "metric": "Klar til ny blok",
+          "blocks": [
+            {
+              "label": "Rolig Z2",
+              "duration_min": 60,
+              "pct_ftp": 62,
+              "zone": "Z2"
+            }
+          ],
+          "intervals_text": "- 60m 62%"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "start_date": "2027-01-25",
+      "end_date": "2027-01-29",
+      "block": "Blok 3: Tung Base",
+      "type": "build",
+      "note": "Maksimal aerob base-opbygning.",
+      "total_hours": 10.0,
+      "workouts": [
+        {
+          "id": "w9-mon",
+          "day": "Mandag",
+          "date": "2027-01-25",
+          "title": "Uge 9 Man: Aerob Z2 + Kadence",
+          "duration_min": 120,
+          "focus": "Aerob Base & Teknik",
+          "metric": "Kadence 95-105 rpm",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Z2 + 5x2m høj kadence",
+              "duration_min": 95,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n5x\n- 2m 70% 100rpm\n- 8m 70% 85rpm\n\n- 45m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w9-tue",
+          "day": "Tirsdag",
+          "date": "2027-01-26",
+          "title": "Uge 9 Tir: Sweet Spot (1x45m + 1x20m)",
+          "duration_min": 120,
+          "focus": "Sweet Spot (88-92%)",
+          "metric": "TTE / Tid i zone",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Sweet Spot 1x45m + 1x20m",
+              "duration_min": 64,
+              "pct_ftp": 90,
+              "zone": "Z3"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 31,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 60%\n\n2x\n- 32m 90%\n- 5m 60%\n\n- 21m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w9-wed",
+          "day": "Onsdag",
+          "date": "2027-01-27",
+          "title": "Uge 9 Ons: Fast Z2 Watt-anker (70%)",
+          "duration_min": 120,
+          "focus": "Reference-pas",
+          "metric": "EF (NP/Puls) & Pw:Hr",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Stabilt Watt-anker (70%)",
+              "duration_min": 100,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 58%\n- 100m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w9-thu",
+          "day": "Torsdag",
+          "date": "2027-01-28",
+          "title": "Uge 9 Tor: 3x8m Max",
+          "duration_min": 120,
+          "focus": "VO2max / Tærskel",
+          "metric": "Gns. Watt & HRR (60s)",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 20,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Intervaller 3x8m Max",
+              "duration_min": 24,
+              "pct_ftp": 112,
+              "zone": "Z5"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 66,
+              "pct_ftp": 70,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 20m 60%\n\n3x\n- 8m 112%\n- 4m 55%\n\n- 54m 70%\n- 10m 52%"
+        },
+        {
+          "id": "w9-fri",
+          "day": "Fredag",
+          "date": "2027-01-29",
+          "title": "Uge 9 Fre: Lang Aerob / FatMax",
+          "duration_min": 120,
+          "focus": "Udholdenhed",
+          "metric": "Stabilitet før weekend",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Lang Z2",
+              "duration_min": 100,
+              "pct_ftp": 66,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 100m 66%\n- 10m 50%"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "start_date": "2027-02-01",
+      "end_date": "2027-02-05",
+      "block": "Blok 3: Tung Base",
+      "type": "build",
+      "note": "80 min Sweet Spot i ét pas. Stærk udholdenhed.",
+      "total_hours": 10.0,
+      "workouts": [
+        {
+          "id": "w10-mon",
+          "day": "Mandag",
+          "date": "2027-02-01",
+          "title": "Uge 10 Man: Aerob Z2 + Kadence",
+          "duration_min": 120,
+          "focus": "Aerob Base & Teknik",
+          "metric": "Kadence 95-105 rpm",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Z2 + 5x2m høj kadence",
+              "duration_min": 95,
+              "pct_ftp": 72,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n5x\n- 2m 72% 100rpm\n- 8m 72% 85rpm\n\n- 45m 72%\n- 10m 52%"
+        },
+        {
+          "id": "w10-tue",
+          "day": "Tirsdag",
+          "date": "2027-02-02",
+          "title": "Uge 10 Tir: Sweet Spot (2x40m)",
+          "duration_min": 120,
+          "focus": "Sweet Spot (88-92%)",
+          "metric": "TTE / Tid i zone",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Sweet Spot 2x40m",
+              "duration_min": 80,
+              "pct_ftp": 90,
+              "zone": "Z3"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 20,
+              "pct_ftp": 72,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 60%\n\n2x\n- 40m 90%\n- 5m 60%\n\n- 10m 72%\n- 10m 52%"
+        },
+        {
+          "id": "w10-wed",
+          "day": "Onsdag",
+          "date": "2027-02-03",
+          "title": "Uge 10 Ons: Fast Z2 Watt-anker (72%)",
+          "duration_min": 120,
+          "focus": "Reference-pas",
+          "metric": "EF (NP/Puls) & Pw:Hr",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Stabilt Watt-anker (72%)",
+              "duration_min": 100,
+              "pct_ftp": 72,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 58%\n- 100m 72%\n- 10m 52%"
+        },
+        {
+          "id": "w10-thu",
+          "day": "Torsdag",
+          "date": "2027-02-04",
+          "title": "Uge 10 Tor: 4x4m Max",
+          "duration_min": 120,
+          "focus": "VO2max / Tærskel",
+          "metric": "Gns. Watt & HRR (60s)",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 20,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Intervaller 4x4m Max",
+              "duration_min": 16,
+              "pct_ftp": 112,
+              "zone": "Z5"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 74,
+              "pct_ftp": 72,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 20m 60%\n\n4x\n- 4m 112%\n- 4m 55%\n\n- 58m 72%\n- 10m 52%"
+        },
+        {
+          "id": "w10-fri",
+          "day": "Fredag",
+          "date": "2027-02-05",
+          "title": "Uge 10 Fre: Lang Aerob / FatMax",
+          "duration_min": 120,
+          "focus": "Udholdenhed",
+          "metric": "Stabilitet før weekend",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Lang Z2",
+              "duration_min": 100,
+              "pct_ftp": 68,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 100m 68%\n- 10m 50%"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "start_date": "2027-02-08",
+      "end_date": "2027-02-12",
+      "block": "Blok 3: Tung Base",
+      "type": "build",
+      "note": "Kulmination på base-fasen!",
+      "total_hours": 10.0,
+      "workouts": [
+        {
+          "id": "w11-mon",
+          "day": "Mandag",
+          "date": "2027-02-08",
+          "title": "Uge 11 Man: Aerob Z2 + Kadence",
+          "duration_min": 120,
+          "focus": "Aerob Base & Teknik",
+          "metric": "Kadence 95-105 rpm",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Z2 + 5x2m høj kadence",
+              "duration_min": 95,
+              "pct_ftp": 72,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n5x\n- 2m 72% 100rpm\n- 8m 72% 85rpm\n\n- 45m 72%\n- 10m 52%"
+        },
+        {
+          "id": "w11-tue",
+          "day": "Tirsdag",
+          "date": "2027-02-09",
+          "title": "Uge 11 Tir: Sweet Spot (1x60m)",
+          "duration_min": 120,
+          "focus": "Sweet Spot (88-92%)",
+          "metric": "TTE / Tid i zone",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Sweet Spot 1x60m",
+              "duration_min": 60,
+              "pct_ftp": 90,
+              "zone": "Z3"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 35,
+              "pct_ftp": 72,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 60%\n\n1x\n- 60m 90%\n- 5m 60%\n\n- 30m 72%\n- 10m 52%"
+        },
+        {
+          "id": "w11-wed",
+          "day": "Onsdag",
+          "date": "2027-02-10",
+          "title": "Uge 11 Ons: Fast Z2 Watt-anker (72%)",
+          "duration_min": 120,
+          "focus": "Reference-pas",
+          "metric": "EF (NP/Puls) & Pw:Hr",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "Stabilt Watt-anker (72%)",
+              "duration_min": 100,
+              "pct_ftp": 72,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 58%\n- 100m 72%\n- 10m 52%"
+        },
+        {
+          "id": "w11-thu",
+          "day": "Torsdag",
+          "date": "2027-02-11",
+          "title": "Uge 11 Tor: 5x4m Max",
+          "duration_min": 120,
+          "focus": "VO2max / Tærskel",
+          "metric": "Gns. Watt & HRR (60s)",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 20,
+              "pct_ftp": 60,
+              "zone": "Z1"
+            },
+            {
+              "label": "Intervaller 5x4m Max",
+              "duration_min": 20,
+              "pct_ftp": 112,
+              "zone": "Z5"
+            },
+            {
+              "label": "Pauser & Z2 fyld",
+              "duration_min": 70,
+              "pct_ftp": 72,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 52,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 20m 60%\n\n5x\n- 4m 112%\n- 4m 55%\n\n- 50m 72%\n- 10m 52%"
+        },
+        {
+          "id": "w11-fri",
+          "day": "Fredag",
+          "date": "2027-02-12",
+          "title": "Uge 11 Fre: Lang Aerob / FatMax",
+          "duration_min": 120,
+          "focus": "Udholdenhed",
+          "metric": "Stabilitet før weekend",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Lang Z2",
+              "duration_min": 100,
+              "pct_ftp": 68,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 100m 68%\n- 10m 50%"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "start_date": "2027-02-15",
+      "end_date": "2027-02-19",
+      "block": "Blok 3: Restitution & Overgang",
+      "type": "recovery",
+      "note": "Afsluttende restitutionsuge før næste vinterblok.",
+      "total_hours": 4.9,
+      "workouts": [
+        {
+          "id": "w12-mon",
+          "day": "Mandag",
+          "date": "2027-02-15",
+          "title": "Uge 12 Man: Rolig Z1/Z2 Restitution",
+          "duration_min": 60,
+          "focus": "Restitution",
+          "metric": "Lav puls",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 10,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            },
+            {
+              "label": "Rolig Z2",
+              "duration_min": 40,
+              "pct_ftp": 60,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 10m 55%\n- 40m 60%\n- 10m 50%"
+        },
+        {
+          "id": "w12-tue",
+          "day": "Tirsdag",
+          "date": "2027-02-16",
+          "title": "Uge 12 Tir: Z2 + Korte Åbnere",
+          "duration_min": 70,
+          "focus": "Vedligehold",
+          "metric": "Friskhed",
+          "blocks": [
+            {
+              "label": "Opvarmning",
+              "duration_min": 15,
+              "pct_ftp": 58,
+              "zone": "Z1"
+            },
+            {
+              "label": "3x (1m 95% + 4m 60%)",
+              "duration_min": 15,
+              "pct_ftp": 75,
+              "zone": "Z3"
+            },
+            {
+              "label": "Rolig Z2",
+              "duration_min": 30,
+              "pct_ftp": 62,
+              "zone": "Z2"
+            },
+            {
+              "label": "Nedkøling",
+              "duration_min": 10,
+              "pct_ftp": 50,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 15m 58%\n\n3x\n- 1m 95%\n- 4m 60%\n\n- 30m 62%\n- 10m 50%"
+        },
+        {
+          "id": "w12-wed",
+          "day": "Onsdag",
+          "date": "2027-02-17",
+          "title": "Uge 12 Ons: Let Z2",
+          "duration_min": 60,
+          "focus": "Restitution",
+          "metric": "EF / Puls",
+          "blocks": [
+            {
+              "label": "Rolig Z2",
+              "duration_min": 60,
+              "pct_ftp": 60,
+              "zone": "Z2"
+            }
+          ],
+          "intervals_text": "- 60m 60%"
+        },
+        {
+          "id": "w12-thu",
+          "day": "Torsdag",
+          "date": "2027-02-18",
+          "title": "Uge 12 Tor: Fri / Let Spin (Juleaften i uge 4)",
+          "duration_min": 45,
+          "focus": "Aktiv Restitution",
+          "metric": "Overskud",
+          "blocks": [
+            {
+              "label": "Let spin Z1",
+              "duration_min": 45,
+              "pct_ftp": 55,
+              "zone": "Z1"
+            }
+          ],
+          "intervals_text": "- 45m 55%"
+        },
+        {
+          "id": "w12-fri",
+          "day": "Fredag",
+          "date": "2027-02-19",
+          "title": "Uge 12 Fre: Rolig Z2",
+          "duration_min": 60,
+          "focus": "Restitution",
+          "metric": "Klar til ny blok",
+          "blocks": [
+            {
+              "label": "Rolig Z2",
+              "duration_min": 60,
+              "pct_ftp": 62,
+              "zone": "Z2"
+            }
+          ],
+          "intervals_text": "- 60m 62%"
+        }
+      ]
+    }
+  ]
+}
