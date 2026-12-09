@@ -43,6 +43,14 @@ def main():
         act_res.raise_for_status()
         raw_acts = act_res.json()
 
+        well_res = client.get(
+            f"{BASE_URL}/athlete/{ATHLETE_ID}/wellness",
+            params={"oldest": oldest, "newest": newest},
+            auth=auth,
+        )
+        well_res.raise_for_status()
+        raw_wellness = well_res.json()
+
     activities = []
     for a in raw_acts:
         atype = a.get("type", "")
@@ -73,10 +81,35 @@ def main():
 
     activities.sort(key=lambda x: x["date"], reverse=True)
 
+    wellness = []
+    for w in raw_wellness:
+        sleep_secs = w.get("sleepSecs")
+        entry = {
+            "date": w.get("id"),
+            "hrv": round(w["hrv"], 1) if w.get("hrv") is not None else None,
+            "hrv_sdnn": round(w["hrvSDNN"], 1) if w.get("hrvSDNN") is not None else None,
+            "resting_hr": w.get("restingHR"),
+            "weight": round(w["weight"], 2) if w.get("weight") is not None else None,
+            "sleep_hours": round(sleep_secs / 3600, 2) if sleep_secs else None,
+            "sleep_score": w.get("sleepScore"),
+            "readiness": w.get("readiness"),
+            "spo2": w.get("spO2"),
+            "respiration": round(w["respiration"], 1) if w.get("respiration") is not None else None,
+            "vo2max": w.get("vo2max"),
+            "ctl": round(w["ctl"], 1) if w.get("ctl") is not None else None,
+            "atl": round(w["atl"], 1) if w.get("atl") is not None else None,
+            "ramp_rate": round(w["rampRate"], 1) if w.get("rampRate") is not None else None,
+        }
+        if any(entry[k] is not None for k in ("hrv", "resting_hr", "weight", "sleep_hours", "sleep_score", "readiness", "vo2max")):
+            wellness.append(entry)
+
+    wellness.sort(key=lambda x: x["date"], reverse=True)
+
     output = {
         "updated_at": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
         "athlete": athlete,
         "activities": activities,
+        "wellness": wellness,
         "plan": build_12_week_plan(),
     }
 
@@ -84,7 +117,7 @@ def main():
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"Synced {len(activities)} activities to docs/data.json")
+    print(f"Synced {len(activities)} activities and {len(wellness)} wellness entries to docs/data.json")
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@
   <title>Andreas' Træningsdashboard — Base 2026/27</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
   <style>
     body { background-color: #0b0f19; color: #e2e8f0; font-family: Inter, system-ui, sans-serif; }
     .card { background: #131a2a; border: 1px solid #1e293b; border-radius: 14px; }
@@ -27,17 +28,20 @@
       </p>
     </div>
     <div class="flex flex-wrap items-center gap-3">
+      <button onclick="openWeightModal()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white transition shadow-lg shadow-indigo-950/50">
+        📷 Log vægt
+      </button>
       <a href="./trappe_150_220.zwo" download class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-sm font-medium text-white transition">
         ⬇️ Zwift: 50-150W Trappe + 150/220W (.zwo)
       </a>
-      <button onclick="configureApiKey()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-200 border border-slate-700 transition">
-        🔑 Intervals API-nøgle
+      <button onclick="openKeysModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-200 border border-slate-700 transition">
+        🔑 API-nøgler
       </button>
     </div>
   </header>
 
   <!-- KPI Cards -->
-  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
     <div class="card p-4">
       <div class="text-xs text-slate-400 uppercase font-semibold">Aktuel FTP</div>
       <div id="kpi-ftp" class="text-2xl font-bold text-white mt-1">— W</div>
@@ -57,6 +61,33 @@
       <div class="text-xs text-slate-400 uppercase font-semibold">Gennemførte Ture (180d)</div>
       <div id="kpi-count" class="text-2xl font-bold text-amber-400 mt-1">—</div>
       <div class="text-xs text-slate-400 mt-1">Synkroniseret via GitHub Actions</div>
+    </div>
+  </section>
+
+  <!-- Wellness KPI Cards -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">HRV (rMSSD)</div>
+      <div id="kpi-hrv" class="text-2xl font-bold text-emerald-400 mt-1">— ms</div>
+      <div id="kpi-hrv-sub" class="text-xs text-slate-400 mt-1">7-dages snit: —</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">Hvilepuls</div>
+      <div id="kpi-rhr" class="text-2xl font-bold text-rose-400 mt-1">— bpm</div>
+      <div id="kpi-rhr-sub" class="text-xs text-slate-400 mt-1">7-dages snit: —</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">Søvn</div>
+      <div id="kpi-sleep" class="text-2xl font-bold text-indigo-400 mt-1">— t</div>
+      <div id="kpi-sleep-sub" class="text-xs text-slate-400 mt-1">Score: —</div>
+    </div>
+    <div class="card p-4 cursor-pointer hover:border-indigo-500/60 transition" onclick="openWeightModal()">
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-slate-400 uppercase font-semibold">Vægt &amp; W/kg</span>
+        <span class="text-[11px] text-indigo-400 font-medium">+ Foto</span>
+      </div>
+      <div id="kpi-weight" class="text-2xl font-bold text-white mt-1">— kg</div>
+      <div id="kpi-wkg" class="text-xs text-slate-400 mt-1">— W/kg</div>
     </div>
   </section>
 
@@ -97,6 +128,21 @@
       <h3 class="text-base font-semibold text-white mb-3">5. 🏋️ Fitness (CTL) &amp; Træthed (ATL)</h3>
       <canvas id="pmcChart" height="90"></canvas>
     </div>
+    <div class="card p-5 lg:col-span-2">
+      <h3 class="text-base font-semibold text-white mb-3">6. ❤️ Restitution: HRV (ms) &amp; Hvilepuls (bpm)</h3>
+      <canvas id="hrvChart" height="95"></canvas>
+    </div>
+    <div class="card p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-semibold text-white">7. ⚖️ Vægt (kg) &amp; W/kg</h3>
+        <button onclick="openWeightModal()" class="text-xs px-2.5 py-1 rounded-lg bg-indigo-600/80 hover:bg-indigo-500 text-white font-medium transition">📷 Log foto</button>
+      </div>
+      <canvas id="weightChart" height="140"></canvas>
+    </div>
+    <div class="card p-5">
+      <h3 class="text-base font-semibold text-white mb-3">8. 😴 Søvn (timer pr. nat)</h3>
+      <canvas id="sleepChart" height="140"></canvas>
+    </div>
   </section>
 
   <!-- Recent Activities -->
@@ -121,35 +167,146 @@
     </div>
   </section>
 
+  <!-- Weight Photo Modal -->
+  <div id="weight-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card w-full max-w-md p-5 md:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">📷 Log vægt fra badevægt</h3>
+        <button onclick="closeWeightModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <p class="text-xs text-slate-400 mb-4">
+        Tag et billede af vægtens display eller vælg et foto. Dato &amp; tidsstempel læses automatisk fra billedet (EXIF), og Gemini Vision aflæser tallet.
+      </p>
+
+      <!-- Camera / Gallery buttons -->
+      <div class="grid grid-cols-2 gap-2.5 mb-4">
+        <label class="cursor-pointer flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">
+          <span>📸 Tag foto</span>
+          <input id="weight-camera-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleWeightPhoto(this.files[0])" />
+        </label>
+        <label class="cursor-pointer flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium border border-slate-700 transition">
+          <span>🖼️ Vælg foto</span>
+          <input id="weight-gallery-input" type="file" accept="image/*" class="hidden" onchange="handleWeightPhoto(this.files[0])" />
+        </label>
+      </div>
+
+      <!-- Preview + OCR status -->
+      <div id="weight-preview-wrap" class="hidden mb-4">
+        <img id="weight-preview-img" class="w-full max-h-48 object-contain rounded-xl bg-slate-950 border border-slate-800 mb-2" alt="Forhåndsvisning af vægt" />
+        <div id="weight-ocr-status" class="text-xs text-slate-300 px-3 py-2 rounded-lg bg-slate-900 border border-slate-800"></div>
+      </div>
+
+      <!-- Editable fields -->
+      <div class="space-y-3 mb-5">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Vægt (kg)</label>
+          <input id="weight-input" type="number" step="0.1" min="30" max="200" placeholder="fx 78.4"
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-lg font-bold focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Dato</label>
+            <input id="weight-date-input" type="date"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Tidspunkt</label>
+            <input id="weight-time-input" type="time"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+      </div>
+
+      <button id="save-weight-btn" onclick="saveWeightMeasurement()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">
+        💾 Gem til Intervals.icu &amp; Dashboard
+      </button>
+
+      <!-- Recent weight protocol -->
+      <div class="mt-5 pt-4 border-t border-slate-800">
+        <div class="text-xs font-semibold text-slate-400 uppercase mb-2">Seneste målinger i protokollen</div>
+        <div id="weight-history-list" class="space-y-1.5 text-xs text-slate-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Keys Modal -->
+  <div id="keys-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card w-full max-w-md p-5 md:p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">🔑 API-nøgler (gemmes kun lokalt)</h3>
+        <button onclick="closeKeysModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-4 mb-5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Intervals.icu API-nøgle</label>
+          <input id="key-intervals-input" type="password" placeholder="Indsæt Intervals.icu API-nøgle"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-blue-500" />
+          <p class="text-[11px] text-slate-400 mt-1">Bruges til 1-kliks trænings-push og til at gemme vægtmålinger direkte i Intervals.icu.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Gemini API-nøgle (til foto-aflæsning af vægt)</label>
+          <input id="key-gemini-input" type="password" placeholder="Indsæt Google AI Studio / Gemini API-nøgle"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          <p class="text-[11px] text-slate-400 mt-1">Gratis nøgle fra <a href="https://aistudio.google.com/apikey" target="_blank" class="text-indigo-400 underline">aistudio.google.com/apikey</a>. Bruges kun til at aflæse displayet på dine vægt-fotos.</p>
+        </div>
+      </div>
+      <button onclick="saveApiKeys()" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition">
+        Gem nøgler i browseren
+      </button>
+    </div>
+  </div>
+
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 hidden px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-xl"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-xl"></div>
 
   <script>
     let athleteFTP = 285;
     let athleteId = 'i115519';
+    let athleteWeight = null;
     let planData = [];
+    let wellnessData = [];
     let selectedWeek = 1;
     let efChartInstance = null;
     let driftChartInstance = null;
     let volChartInstance = null;
     let zoneChartInstance = null;
     let pmcChartInstance = null;
+    let hrvChartInstance = null;
+    let weightChartInstance = null;
+    let sleepChartInstance = null;
 
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
-      t.className = `fixed bottom-5 right-5 px-4 py-3 rounded-xl text-white text-sm font-medium shadow-xl ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
+      t.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-white text-sm font-medium shadow-xl ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
       t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 3500);
     }
 
+    function openKeysModal() {
+      document.getElementById('key-intervals-input').value = localStorage.getItem('intervals_api_key') || '';
+      document.getElementById('key-gemini-input').value = localStorage.getItem('gemini_api_key') || '';
+      document.getElementById('keys-modal').classList.remove('hidden');
+    }
+
+    function closeKeysModal() {
+      document.getElementById('keys-modal').classList.add('hidden');
+    }
+
+    function saveApiKeys() {
+      const ivKey = document.getElementById('key-intervals-input').value.trim();
+      const gmKey = document.getElementById('key-gemini-input').value.trim();
+      if (ivKey) localStorage.setItem('intervals_api_key', ivKey);
+      else localStorage.removeItem('intervals_api_key');
+      if (gmKey) localStorage.setItem('gemini_api_key', gmKey);
+      else localStorage.removeItem('gemini_api_key');
+      closeKeysModal();
+      showToast('✅ API-nøgler gemt i din browser');
+    }
+
     function configureApiKey() {
-      const current = localStorage.getItem('intervals_api_key') || '';
-      const key = prompt('Indtast din Intervals.icu API-nøgle (gemmes kun lokalt i din browser til 1-kliks push):', current);
-      if (key !== null) {
-        localStorage.setItem('intervals_api_key', key.trim());
-        showToast('✅ API-nøgle gemt i din browser');
-      }
+      openKeysModal();
     }
 
     async function loadAll() {
@@ -160,18 +317,43 @@
         document.getElementById('updated-at').textContent = data.updated_at || '—';
         athleteFTP = data.athlete?.ftp || 285;
         athleteId = data.athlete?.id || 'i115519';
+        athleteWeight = data.athlete?.weight || null;
         document.getElementById('kpi-ftp').textContent = `${athleteFTP} W`;
         document.getElementById('kpi-hr').textContent = `Makspuls: ${data.athlete?.max_hr || 204} bpm`;
 
         planData = data.plan || [];
+        wellnessData = mergeLocalWeights(data.wellness || []);
         renderWeekTabs();
         renderWeek(selectedWeek);
         renderActivities(data.activities || []);
         renderCharts(data.activities || []);
+        renderWellness(wellnessData);
       } catch (e) {
         console.error(e);
         showToast('Kunne ikke indlæse data.json', true);
       }
+    }
+
+    function getLocalWeights() {
+      try {
+        return JSON.parse(localStorage.getItem('local_weight_logs') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function mergeLocalWeights(remoteWellness) {
+      const byDate = {};
+      remoteWellness.forEach(w => { byDate[w.date] = { ...w }; });
+      getLocalWeights().forEach(lw => {
+        if (!byDate[lw.date]) {
+          byDate[lw.date] = { date: lw.date, hrv: null, resting_hr: null, weight: lw.weight, sleep_hours: null, sleep_score: null, logged_time: lw.time };
+        } else {
+          byDate[lw.date].weight = lw.weight;
+          byDate[lw.date].logged_time = lw.time;
+        }
+      });
+      return Object.values(byDate).sort((a, b) => b.date.localeCompare(a.date));
     }
 
     function renderWeekTabs() {
@@ -438,6 +620,296 @@
         },
         options: chartOpts
       });
+    }
+
+    function avgOf(arr) {
+      if (!arr.length) return null;
+      return +(arr.reduce((s, v) => s + v, 0) / arr.length).toFixed(1);
+    }
+
+    function renderWellness(wellness) {
+      const sorted = [...wellness].reverse(); // chronological
+      const hrvEntries = wellness.filter(w => w.hrv !== null);
+      const rhrEntries = wellness.filter(w => w.resting_hr !== null);
+      const sleepEntries = wellness.filter(w => w.sleep_hours !== null);
+      const weightEntries = wellness.filter(w => w.weight !== null);
+
+      // KPIs
+      if (hrvEntries.length) {
+        document.getElementById('kpi-hrv').textContent = `${hrvEntries[0].hrv} ms`;
+        const avg7 = avgOf(hrvEntries.slice(0, 7).map(w => w.hrv));
+        document.getElementById('kpi-hrv-sub').textContent = `7-dages snit: ${avg7} ms (${hrvEntries[0].date})`;
+      }
+      if (rhrEntries.length) {
+        document.getElementById('kpi-rhr').textContent = `${rhrEntries[0].resting_hr} bpm`;
+        const avg7 = avgOf(rhrEntries.slice(0, 7).map(w => w.resting_hr));
+        document.getElementById('kpi-rhr-sub').textContent = `7-dages snit: ${avg7} bpm`;
+      }
+      if (sleepEntries.length) {
+        document.getElementById('kpi-sleep').textContent = `${sleepEntries[0].sleep_hours} t`;
+        const score = sleepEntries[0].sleep_score;
+        document.getElementById('kpi-sleep-sub').textContent = score ? `Score: ${score} (${sleepEntries[0].date})` : `Dato: ${sleepEntries[0].date}`;
+      }
+      const latestWeight = weightEntries.length ? weightEntries[0].weight : athleteWeight;
+      if (latestWeight) {
+        document.getElementById('kpi-weight').textContent = `${latestWeight} kg`;
+        const wkg = (athleteFTP / latestWeight).toFixed(2);
+        const dt = weightEntries.length ? ` • ${weightEntries[0].date}` : '';
+        document.getElementById('kpi-wkg').textContent = `${wkg} W/kg${dt}`;
+      }
+
+      const baseOpts = {
+        plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 12 } } },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
+        }
+      };
+
+      // 6. HRV & Resting HR chart
+      const hrvRhrDays = sorted.filter(w => w.hrv !== null || w.resting_hr !== null);
+      const hrvVals = hrvRhrDays.map(w => w.hrv);
+      const hrv7d = hrvVals.map((_, i) => {
+        const slice = hrvVals.slice(Math.max(0, i - 6), i + 1).filter(v => v !== null);
+        return slice.length ? +(slice.reduce((s, v) => s + v, 0) / slice.length).toFixed(1) : null;
+      });
+      if (hrvChartInstance) hrvChartInstance.destroy();
+      hrvChartInstance = new Chart(document.getElementById('hrvChart'), {
+        type: 'line',
+        data: {
+          labels: hrvRhrDays.map(w => w.date),
+          datasets: [
+            { label: 'HRV (ms)', data: hrvVals, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.1)', yAxisID: 'y', tension: 0.25, spanGaps: true },
+            { label: 'HRV 7d snit', data: hrv7d, borderColor: '#34d399', borderDash: [5, 4], yAxisID: 'y', tension: 0.3, pointRadius: 0, spanGaps: true },
+            { label: 'Hvilepuls (bpm)', data: hrvRhrDays.map(w => w.resting_hr), borderColor: '#fb7185', yAxisID: 'y1', tension: 0.25, spanGaps: true }
+          ]
+        },
+        options: {
+          plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 12 } } },
+          scales: {
+            x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+            y: { position: 'left', ticks: { color: '#34d399' }, grid: { color: '#1e293b' }, title: { display: true, text: 'HRV (ms)', color: '#34d399' } },
+            y1: { position: 'right', ticks: { color: '#fb7185' }, grid: { drawOnChartArea: false }, title: { display: true, text: 'Hvilepuls (bpm)', color: '#fb7185' } }
+          }
+        }
+      });
+
+      // 7. Weight chart
+      const wDays = sorted.filter(w => w.weight !== null);
+      if (weightChartInstance) weightChartInstance.destroy();
+      weightChartInstance = new Chart(document.getElementById('weightChart'), {
+        type: 'line',
+        data: {
+          labels: wDays.map(w => w.date),
+          datasets: [
+            { label: 'Vægt (kg)', data: wDays.map(w => w.weight), borderColor: '#818cf8', backgroundColor: 'rgba(129,140,248,0.15)', tension: 0.25, fill: true, pointRadius: 3 }
+          ]
+        },
+        options: baseOpts
+      });
+
+      // 8. Sleep chart
+      const sDays = sorted.filter(w => w.sleep_hours !== null).slice(-45);
+      if (sleepChartInstance) sleepChartInstance.destroy();
+      sleepChartInstance = new Chart(document.getElementById('sleepChart'), {
+        type: 'bar',
+        data: {
+          labels: sDays.map(w => w.date),
+          datasets: [
+            { label: 'Søvn (timer)', data: sDays.map(w => w.sleep_hours), backgroundColor: '#6366f1', borderRadius: 4 }
+          ]
+        },
+        options: baseOpts
+      });
+    }
+
+    // --- Weight Photo Modal & Gemini Vision OCR ---
+    function openWeightModal() {
+      const now = new Date();
+      document.getElementById('weight-date-input').value = now.toISOString().slice(0, 10);
+      document.getElementById('weight-time-input').value = now.toTimeString().slice(0, 5);
+      document.getElementById('weight-input').value = '';
+      document.getElementById('weight-preview-wrap').classList.add('hidden');
+      document.getElementById('weight-camera-input').value = '';
+      document.getElementById('weight-gallery-input').value = '';
+      renderWeightHistory();
+      document.getElementById('weight-modal').classList.remove('hidden');
+    }
+
+    function closeWeightModal() {
+      document.getElementById('weight-modal').classList.add('hidden');
+    }
+
+    function renderWeightHistory() {
+      const list = document.getElementById('weight-history-list');
+      const items = wellnessData.filter(w => w.weight !== null).slice(0, 8);
+      if (!items.length) {
+        list.innerHTML = '<div class="text-slate-500">Ingen vægtmålinger endnu.</div>';
+        return;
+      }
+      list.innerHTML = items.map(w => {
+        const wkg = (athleteFTP / w.weight).toFixed(2);
+        const timeStr = w.logged_time ? ` kl. ${w.logged_time}` : '';
+        return `<div class="flex justify-between py-1 border-b border-slate-800/60">
+          <span class="text-slate-400">${w.date}${timeStr}</span>
+          <span class="font-semibold text-white">${w.weight} kg <span class="text-slate-400 font-normal">(${wkg} W/kg)</span></span>
+        </div>`;
+      }).join('');
+    }
+
+    async function extractPhotoTimestamp(file) {
+      try {
+        if (window.exifr) {
+          const exif = await window.exifr.parse(file, ['DateTimeOriginal', 'CreateDate']);
+          const dt = exif?.DateTimeOriginal || exif?.CreateDate;
+          if (dt instanceof Date && !isNaN(dt)) return { date: dt, source: 'EXIF' };
+        }
+      } catch (e) {
+        console.warn('EXIF parse skipped:', e);
+      }
+      if (file.lastModified) {
+        return { date: new Date(file.lastModified), source: 'fil-tidsstempel' };
+      }
+      return { date: new Date(), source: 'nuværende tidspunkt' };
+    }
+
+    function resizeImageToBase64(file, maxDim = 1024) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) { height = Math.round(height * (maxDim / width)); width = maxDim; }
+              else { width = Math.round(width * (maxDim / height)); height = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleWeightPhoto(file) {
+      if (!file) return;
+      const previewWrap = document.getElementById('weight-preview-wrap');
+      const previewImg = document.getElementById('weight-preview-img');
+      const statusEl = document.getElementById('weight-ocr-status');
+
+      previewWrap.classList.remove('hidden');
+      statusEl.textContent = '⏳ Læser dato/tidsstempel og forbereder billede...';
+
+      const ts = await extractPhotoTimestamp(file);
+      const localDate = new Date(ts.date.getTime() - ts.date.getTimezoneOffset() * 60000);
+      document.getElementById('weight-date-input').value = localDate.toISOString().slice(0, 10);
+      document.getElementById('weight-time-input').value = localDate.toISOString().slice(11, 16);
+
+      const { dataUrl, base64 } = await resizeImageToBase64(file, 1024);
+      previewImg.src = dataUrl;
+
+      const geminiKey = localStorage.getItem('gemini_api_key');
+      if (!geminiKey) {
+        statusEl.innerHTML = `📅 Tidsstempel fundet (${ts.source}). <button onclick="openKeysModal()" class="text-indigo-400 underline font-semibold">Tilføj Gemini API-nøgle</button> for automatisk aflæsning, eller indtast vægten manuelt nedenfor.`;
+        return;
+      }
+
+      statusEl.textContent = `🤖 Aflæser badevægtens display med Gemini Vision... (tid: ${ts.source})`;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                {
+                  text: 'Read the body weight displayed on this bathroom scale. Return ONLY valid JSON with no markdown fences: {"weight_kg": number or null, "confidence": "high"|"medium"|"low", "note": "short Danish note"}. If displayed in lb/lbs, convert to kg (1 lb = 0.453592 kg) rounded to 1 decimal.'
+                },
+                { inline_data: { mime_type: 'image/jpeg', data: base64 } }
+              ]
+            }],
+            generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
+          })
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const json = await res.json();
+        const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const parsed = JSON.parse(rawText.replace(/```json|```/g, '').trim());
+
+        if (parsed.weight_kg !== null && !isNaN(parsed.weight_kg)) {
+          document.getElementById('weight-input').value = Number(parsed.weight_kg).toFixed(1);
+          const badge = parsed.confidence === 'high' ? '🟢 Høj sikkerhed' : parsed.confidence === 'medium' ? '🟡 Mellem sikkerhed' : '🔴 Lav sikkerhed';
+          statusEl.textContent = `✅ Aflæst: ${Number(parsed.weight_kg).toFixed(1)} kg (${badge}) • Tid: ${ts.source}${parsed.note ? ' — ' + parsed.note : ''}`;
+        } else {
+          statusEl.textContent = `⚠️ Kunne ikke aflæse et tydeligt vægttal (${parsed.note || 'prøv igen eller indtast manuelt'}).`;
+        }
+      } catch (e) {
+        console.error(e);
+        statusEl.textContent = '❌ Fejl ved Gemini Vision-aflæsning. Tjek din Gemini API-nøgle eller indtast vægten manuelt.';
+      }
+    }
+
+    async function saveWeightMeasurement() {
+      const weightVal = parseFloat(document.getElementById('weight-input').value);
+      const dateVal = document.getElementById('weight-date-input').value;
+      const timeVal = document.getElementById('weight-time-input').value || '';
+
+      if (!weightVal || isNaN(weightVal) || weightVal < 30 || weightVal > 200) {
+        showToast('Indtast en gyldig vægt i kg (fx 78.4)', true);
+        return;
+      }
+      if (!dateVal) {
+        showToast('Vælg en dato for målingen', true);
+        return;
+      }
+
+      const btn = document.getElementById('save-weight-btn');
+      btn.disabled = true;
+      btn.textContent = 'Gemmer...';
+
+      // 1. Save locally so dashboard updates immediately
+      const logs = getLocalWeights().filter(x => x.date !== dateVal);
+      logs.push({ date: dateVal, time: timeVal, weight: +weightVal.toFixed(2) });
+      localStorage.setItem('local_weight_logs', JSON.stringify(logs));
+
+      wellnessData = mergeLocalWeights(wellnessData);
+      renderWellness(wellnessData);
+      renderWeightHistory();
+
+      // 2. Sync to Intervals.icu if API key is configured
+      const apiKey = localStorage.getItem('intervals_api_key');
+      if (apiKey) {
+        try {
+          const res = await fetch(`https://intervals.icu/api/v1/athlete/${athleteId}/wellness/${dateVal}`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Basic ' + btoa('API_KEY:' + apiKey),
+            },
+            body: JSON.stringify({ weight: +weightVal.toFixed(2) }),
+          });
+          if (!res.ok) throw new Error(await res.text());
+          showToast(`✅ ${weightVal.toFixed(1)} kg (${dateVal}) gemt til Intervals.icu!`);
+          closeWeightModal();
+        } catch (e) {
+          console.error(e);
+          showToast('⚠️ Gemt lokalt, men kunne ikke synkronisere til Intervals.icu (tjek API-nøgle)', true);
+        }
+      } else {
+        showToast(`✅ ${weightVal.toFixed(1)} kg gemt lokalt (tilføj Intervals API-nøgle for cloud-sync)`);
+        closeWeightModal();
+      }
+
+      btn.disabled = false;
+      btn.textContent = '💾 Gem til Intervals.icu & Dashboard';
     }
 
     loadAll();

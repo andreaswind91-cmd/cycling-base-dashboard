@@ -89,6 +89,64 @@ async def get_activities(days: int = 180):
     return activities
 
 
+@app.get("/api/wellness")
+async def get_wellness(days: int = 180):
+    newest = date.today().isoformat()
+    oldest = (date.today() - timedelta(days=days)).isoformat()
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        r = await client.get(
+            f"{BASE_URL}/athlete/{ATHLETE_ID}/wellness",
+            params={"oldest": oldest, "newest": newest},
+            auth=get_auth(),
+        )
+        if r.status_code != 200:
+            raise HTTPException(status_code=r.status_code, detail=r.text)
+        raw = r.json()
+
+    wellness = []
+    for w in raw:
+        sleep_secs = w.get("sleepSecs")
+        entry = {
+            "date": w.get("id"),
+            "hrv": round(w["hrv"], 1) if w.get("hrv") is not None else None,
+            "hrv_sdnn": round(w["hrvSDNN"], 1) if w.get("hrvSDNN") is not None else None,
+            "resting_hr": w.get("restingHR"),
+            "weight": round(w["weight"], 2) if w.get("weight") is not None else None,
+            "sleep_hours": round(sleep_secs / 3600, 2) if sleep_secs else None,
+            "sleep_score": w.get("sleepScore"),
+            "readiness": w.get("readiness"),
+            "spo2": w.get("spO2"),
+            "respiration": round(w["respiration"], 1) if w.get("respiration") is not None else None,
+            "vo2max": w.get("vo2max"),
+            "ctl": round(w["ctl"], 1) if w.get("ctl") is not None else None,
+            "atl": round(w["atl"], 1) if w.get("atl") is not None else None,
+            "ramp_rate": round(w["rampRate"], 1) if w.get("rampRate") is not None else None,
+        }
+        if any(entry[k] is not None for k in ("hrv", "resting_hr", "weight", "sleep_hours", "sleep_score", "readiness", "vo2max")):
+            wellness.append(entry)
+
+    wellness.sort(key=lambda x: x["date"], reverse=True)
+    return wellness
+
+
+class WeightUpdateRequest(BaseModel):
+    weight: float
+    date: str
+
+
+@app.put("/api/wellness/weight")
+async def update_weight(req: WeightUpdateRequest):
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        r = await client.put(
+            f"{BASE_URL}/athlete/{ATHLETE_ID}/wellness/{req.date}",
+            json={"weight": req.weight},
+            auth=get_auth(),
+        )
+        if r.status_code not in (200, 201):
+            raise HTTPException(status_code=r.status_code, detail=r.text)
+        return {"status": "ok", "wellness": r.json()}
+
+
 @app.get("/api/plan")
 async def get_plan():
     return build_12_week_plan()
