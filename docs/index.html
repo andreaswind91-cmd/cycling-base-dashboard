@@ -28,6 +28,9 @@
       </p>
     </div>
     <div class="flex flex-wrap items-center gap-3">
+      <button id="live-sync-btn" onclick="syncLiveFromIntervals()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition shadow-lg shadow-blue-950/50">
+        🔄 Hent live fra Intervals.icu
+      </button>
       <button onclick="openWeightModal()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white transition shadow-lg shadow-indigo-950/50">
         📷 Log vægt
       </button>
@@ -242,7 +245,7 @@
           <label class="block text-xs font-semibold text-slate-300 mb-1">Intervals.icu API-nøgle</label>
           <input id="key-intervals-input" type="password" placeholder="Indsæt Intervals.icu API-nøgle"
             class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-blue-500" />
-          <p class="text-[11px] text-slate-400 mt-1">Bruges til 1-kliks trænings-push og til at gemme vægtmålinger direkte i Intervals.icu.</p>
+          <p class="text-[11px] text-slate-400 mt-1">Bruges til live-opdatering af data, 1-kliks trænings-push og til at gemme vægtmålinger direkte i Intervals.icu.</p>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Gemini API-nøgle (til foto-aflæsning af vægt)</label>
@@ -331,6 +334,120 @@
       } catch (e) {
         console.error(e);
         showToast('Kunne ikke indlæse data.json', true);
+      }
+    }
+
+    async function syncLiveFromIntervals() {
+      const apiKey = localStorage.getItem('intervals_api_key');
+      if (!apiKey) {
+        showToast('Indtast din Intervals.icu API-nøgle for at hente live data', true);
+        openKeysModal();
+        return;
+      }
+
+      const btn = document.getElementById('live-sync-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Henter fra Intervals.icu...';
+
+      try {
+        const headers = { 'Authorization': 'Basic ' + btoa('API_KEY:' + apiKey) };
+        const now = new Date();
+        const newest = now.toISOString().slice(0, 10);
+        const oldestDate = new Date(now.getTime() - 180 * 86400000);
+        const oldest = oldestDate.toISOString().slice(0, 10);
+
+        const [athRes, actRes, wellRes] = await Promise.all([
+          fetch(`https://intervals.icu/api/v1/athlete/${athleteId}`, { headers }),
+          fetch(`https://intervals.icu/api/v1/athlete/${athleteId}/activities?oldest=${oldest}&newest=${newest}`, { headers }),
+          fetch(`https://intervals.icu/api/v1/athlete/${athleteId}/wellness?oldest=${oldest}&newest=${newest}`, { headers }),
+        ]);
+
+        if (!athRes.ok || !actRes.ok || !wellRes.ok) {
+          throw new Error(`HTTP ${athRes.status}/${actRes.status}/${wellRes.status}`);
+        }
+
+        const [athRaw, rawActs, rawWellness] = await Promise.all([
+          athRes.json(),
+          actRes.json(),
+          wellRes.json(),
+        ]);
+
+        const sport = (athRaw.sportSettings && athRaw.sportSettings[0]) || {};
+        athleteFTP = sport.ftp || 285;
+        athleteId = athRaw.id || athleteId;
+        athleteWeight = athRaw.weight ?? null;
+        document.getElementById('kpi-ftp').textContent = `${athleteFTP} W`;
+        document.getElementById('kpi-hr').textContent = `Makspuls: ${sport.max_hr || 204} bpm`;
+
+        const activities = [];
+        for (const a of rawActs) {
+          const atype = a.type || '';
+          if (!atype.includes('Ride') && !atype.includes('Cycling')) continue;
+          const npW = a.icu_weighted_avg_watts || a.weighted_average_watts || a.average_watts || null;
+          const avgHr = a.average_heartrate ?? null;
+          const ef = (npW && avgHr && avgHr > 0) ? +(npW / avgHr).toFixed(2) : null;
+          const decoupling = a.decoupling != null ? +Number(a.decoupling).toFixed(1) : null;
+          activities.push({
+            id: a.id,
+            date: (a.start_date_local || '').slice(0, 10),
+            name: a.name || atype,
+            type: atype,
+            duration_min: +((a.moving_time || 0) / 60).toFixed(1),
+            avg_watts: a.average_watts ?? null,
+            np_watts: npW,
+            avg_hr: avgHr,
+            max_hr: a.max_heartrate ?? null,
+            tss: a.icu_training_load ?? null,
+            ef,
+            decoupling,
+            eftp: a.icu_eftp ?? null,
+            ctl: a.icu_ctl ?? null,
+            atl: a.icu_atl ?? null,
+            zone_times: a.icu_zone_times || [],
+          });
+        }
+        activities.sort((a, b) => b.date.localeCompare(a.date));
+
+        const wellness = [];
+        for (const w of rawWellness) {
+          const sleepSecs = w.sleepSecs;
+          const entry = {
+            date: w.id,
+            hrv: w.hrv != null ? +Number(w.hrv).toFixed(1) : null,
+            hrv_sdnn: w.hrvSDNN != null ? +Number(w.hrvSDNN).toFixed(1) : null,
+            resting_hr: w.restingHR ?? null,
+            weight: w.weight != null ? +Number(w.weight).toFixed(2) : null,
+            sleep_hours: sleepSecs ? +(sleepSecs / 3600).toFixed(2) : null,
+            sleep_score: w.sleepScore ?? null,
+            readiness: w.readiness ?? null,
+            spo2: w.spO2 ?? null,
+            respiration: w.respiration != null ? +Number(w.respiration).toFixed(1) : null,
+            vo2max: w.vo2max ?? null,
+            ctl: w.ctl != null ? +Number(w.ctl).toFixed(1) : null,
+            atl: w.atl != null ? +Number(w.atl).toFixed(1) : null,
+            ramp_rate: w.rampRate != null ? +Number(w.rampRate).toFixed(1) : null,
+          };
+          if (['hrv', 'resting_hr', 'weight', 'sleep_hours', 'sleep_score', 'readiness', 'vo2max'].some(k => entry[k] !== null)) {
+            wellness.push(entry);
+          }
+        }
+        wellness.sort((a, b) => b.date.localeCompare(a.date));
+
+        wellnessData = mergeLocalWeights(wellness);
+        renderWeek(selectedWeek);
+        renderActivities(activities);
+        renderCharts(activities);
+        renderWellness(wellnessData);
+
+        const timeLabel = now.toTimeString().slice(0, 5);
+        document.getElementById('updated-at').textContent = `Live fra Intervals.icu kl. ${timeLabel}`;
+        showToast(`✅ Opdateret live: ${activities.length} ture og ${wellness.length} wellness-dage`);
+      } catch (e) {
+        console.error(e);
+        showToast('❌ Kunne ikke hente live fra Intervals.icu (tjek API-nøgle)', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔄 Hent live fra Intervals.icu';
       }
     }
 
