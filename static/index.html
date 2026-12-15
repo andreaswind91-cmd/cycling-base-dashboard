@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andreas' Træningsdashboard — Base 2026/27</title>
+  <title>Andreas' Træningslog &amp; Analyse</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -14,69 +14,195 @@
     .z3 { background: #10b981; }
     .z4 { background: #f59e0b; }
     .z5 { background: #ef4444; }
+    .row-selected { background: rgba(59, 130, 246, 0.14); }
   </style>
 </head>
 <body class="min-h-screen p-4 md:p-8 max-w-7xl mx-auto">
 
   <!-- Header -->
-  <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+  <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
     <div>
-      <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">🚴‍♂️ Base-Træningsdashboard</h1>
-      <p class="text-slate-400 text-sm mt-1">12-ugers Aerob Base (Man–Fre, 10t/uge) • Synkroniseret med Intervals.icu</p>
+      <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">🚴‍♂️ Træningslog &amp; Analyse</h1>
+      <p class="text-slate-400 text-sm mt-1">Gennemførte træninger, belastning &amp; restitution • Synkroniseret med Intervals.icu</p>
     </div>
-    <div class="flex items-center gap-3">
-      <a href="/static/trappe_150_220.zwo" download class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-sm font-medium text-white transition">
-        ⬇️ Zwift: 50-150W Trappe + 150/220W (.zwo)
-      </a>
-      <button onclick="loadAll()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-200 border border-slate-700 transition">
+    <div class="flex items-center gap-2.5">
+      <button onclick="loadAll()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition shadow-lg shadow-blue-950/50">
         🔄 Synkroniser Intervals.icu
       </button>
     </div>
   </header>
 
-  <!-- KPI Cards -->
+  <!-- Hero Spotlight: Latest / Selected Completed Workout -->
+  <section id="spotlight-section" class="card p-5 md:p-6 mb-6 border-blue-500/30 bg-gradient-to-br from-[#131a2a] to-[#0f172a]">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span id="spot-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30">
+            Seneste træning
+          </span>
+          <span id="spot-type" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700">—</span>
+          <span id="spot-rel-date" class="text-xs text-slate-400">—</span>
+        </div>
+        <h2 id="spot-title" class="text-xl md:text-2xl font-bold text-white">Indlæser seneste træning...</h2>
+        <p id="spot-date-line" class="text-sm text-slate-400 mt-0.5">—</p>
+      </div>
+      <div class="flex items-center gap-2 self-start">
+        <button id="spot-prev-btn" onclick="stepSpotlight(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-xs font-medium text-slate-200 border border-slate-700 transition">
+          ← Ældre pas
+        </button>
+        <button id="spot-next-btn" onclick="stepSpotlight(-1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-xs font-medium text-slate-200 border border-slate-700 transition">
+          Nyere pas →
+        </button>
+        <button id="spot-latest-btn" onclick="selectSpotlight(0)" class="hidden px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-xs font-semibold text-blue-300 border border-blue-500/30 transition">
+          Til seneste
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5">
+      <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+        <div class="text-[11px] text-slate-400 uppercase font-semibold">Varighed</div>
+        <div id="spot-duration" class="text-xl font-bold text-white mt-1">—</div>
+        <div id="spot-duration-sub" class="text-[11px] text-slate-400 mt-0.5">—</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+        <div class="text-[11px] text-slate-400 uppercase font-semibold">Watt (NP)</div>
+        <div id="spot-watts" class="text-xl font-bold text-white mt-1">— W</div>
+        <div id="spot-watts-sub" class="text-[11px] text-slate-400 mt-0.5">—</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+        <div class="text-[11px] text-slate-400 uppercase font-semibold">Puls (Gns / Maks)</div>
+        <div id="spot-hr" class="text-xl font-bold text-rose-400 mt-1">—</div>
+        <div id="spot-hr-sub" class="text-[11px] text-slate-400 mt-0.5">—</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+        <div class="text-[11px] text-slate-400 uppercase font-semibold">Aerob EF</div>
+        <div id="spot-ef" class="text-xl font-bold text-emerald-400 mt-1">—</div>
+        <div id="spot-ef-sub" class="text-[11px] text-slate-400 mt-0.5">—</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+        <div class="text-[11px] text-slate-400 uppercase font-semibold">Pw:Hr Drift</div>
+        <div id="spot-drift" class="text-xl font-bold text-sky-400 mt-1">—</div>
+        <div id="spot-drift-sub" class="text-[11px] text-slate-400 mt-0.5">—</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+        <div class="text-[11px] text-slate-400 uppercase font-semibold">Belastning (TSS)</div>
+        <div id="spot-tss" class="text-xl font-bold text-amber-400 mt-1">—</div>
+        <div id="spot-tss-sub" class="text-[11px] text-slate-400 mt-0.5">—</div>
+      </div>
+    </div>
+
+    <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/90 mb-4">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-semibold uppercase tracking-wide text-slate-300">🎨 Watt-zonefordeling på passet</span>
+        <span id="spot-zone-total" class="text-xs text-slate-400">—</span>
+      </div>
+      <div id="spot-zone-bar" class="flex h-3.5 w-full rounded-lg overflow-hidden bg-slate-800 gap-0.5 mb-3"></div>
+      <div id="spot-zone-legend" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs"></div>
+    </div>
+
+    <div id="spot-context" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400 pt-1"></div>
+  </section>
+
+  <!-- Summary KPIs -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">Seneste 7 dage</div>
+      <div id="kpi-7d-hours" class="text-2xl font-bold text-white mt-1">— t</div>
+      <div id="kpi-7d-sub" class="text-xs text-slate-400 mt-1">— pas • — TSS</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">Seneste 30 dage</div>
+      <div id="kpi-30d-hours" class="text-2xl font-bold text-blue-400 mt-1">— t</div>
+      <div id="kpi-30d-sub" class="text-xs text-slate-400 mt-1">— pas • Gns. EF: —</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">Fitness &amp; Form</div>
+      <div id="kpi-ctl" class="text-2xl font-bold text-emerald-400 mt-1">CTL —</div>
+      <div id="kpi-form-sub" class="text-xs text-slate-400 mt-1">ATL — • Form (TSB): —</div>
+    </div>
+    <div class="card p-4">
+      <div class="text-xs text-slate-400 uppercase font-semibold">Aktuel FTP &amp; Ture</div>
+      <div id="kpi-ftp" class="text-2xl font-bold text-amber-400 mt-1">— W</div>
+      <div id="kpi-hr" class="text-xs text-slate-400 mt-1">Makspuls: — bpm • — ture (180d)</div>
+    </div>
+  </section>
+
+  <!-- Wellness KPIs -->
   <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
     <div class="card p-4">
-      <div class="text-xs text-slate-400 uppercase font-semibold">Aktuel FTP</div>
-      <div id="kpi-ftp" class="text-2xl font-bold text-white mt-1">— W</div>
-      <div id="kpi-hr" class="text-xs text-slate-400 mt-1">Makspuls: — bpm</div>
+      <div class="text-xs text-slate-400 uppercase font-semibold">HRV (rMSSD)</div>
+      <div id="kpi-hrv" class="text-2xl font-bold text-emerald-400 mt-1">— ms</div>
+      <div id="kpi-hrv-sub" class="text-xs text-slate-400 mt-1">7-dages snit: —</div>
     </div>
     <div class="card p-4">
-      <div class="text-xs text-slate-400 uppercase font-semibold">Seneste EF (NP/Puls)</div>
-      <div id="kpi-ef" class="text-2xl font-bold text-emerald-400 mt-1">—</div>
-      <div class="text-xs text-slate-400 mt-1">Højere = stærkere motor</div>
+      <div class="text-xs text-slate-400 uppercase font-semibold">Hvilepuls</div>
+      <div id="kpi-rhr" class="text-2xl font-bold text-rose-400 mt-1">— bpm</div>
+      <div id="kpi-rhr-sub" class="text-xs text-slate-400 mt-1">7-dages snit: —</div>
     </div>
     <div class="card p-4">
-      <div class="text-xs text-slate-400 uppercase font-semibold">Seneste Pw:Hr Drift</div>
-      <div id="kpi-drift" class="text-2xl font-bold text-sky-400 mt-1">— %</div>
-      <div class="text-xs text-slate-400 mt-1">Mål: under 5% på 2t Z2</div>
+      <div class="text-xs text-slate-400 uppercase font-semibold">Søvn</div>
+      <div id="kpi-sleep" class="text-2xl font-bold text-indigo-400 mt-1">— t</div>
+      <div id="kpi-sleep-sub" class="text-xs text-slate-400 mt-1">Score: —</div>
     </div>
     <div class="card p-4">
-      <div class="text-xs text-slate-400 uppercase font-semibold">Gennemførte Ture (180d)</div>
-      <div id="kpi-count" class="text-2xl font-bold text-amber-400 mt-1">—</div>
-      <div class="text-xs text-slate-400 mt-1">Hentet fra Intervals.icu</div>
+      <div class="text-xs text-slate-400 uppercase font-semibold">Vægt &amp; W/kg</div>
+      <div id="kpi-weight" class="text-2xl font-bold text-white mt-1">— kg</div>
+      <div id="kpi-wkg" class="text-xs text-slate-400 mt-1">— W/kg</div>
     </div>
   </section>
 
-  <!-- 12-Week Plan -->
+  <!-- Completed Activities -->
   <section class="card p-5 md:p-6 mb-8">
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
       <div>
-        <h2 class="text-xl font-bold text-white">📅 12-Ugers Træningsprogram</h2>
-        <p id="week-subtitle" class="text-sm text-slate-400 mt-0.5">Vælg en uge for at se pas, intervaller og sende til Zwift/Garmin</p>
+        <h2 class="text-xl font-bold text-white">🏁 Gennemførte Træninger</h2>
+        <p class="text-xs text-slate-400 mt-0.5">Klik på et pas for at se detaljer, zonefordeling og restitutionsdata øverst</p>
       </div>
-      <div class="flex flex-wrap gap-1.5" id="week-tabs"></div>
+      <div class="flex flex-wrap gap-1.5" id="activity-filters">
+        <button data-filter="recent15" onclick="setActivityFilter('recent15')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition">
+          15 seneste
+        </button>
+        <button data-filter="7d" onclick="setActivityFilter('7d')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          Seneste 7 dage
+        </button>
+        <button data-filter="30d" onclick="setActivityFilter('30d')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          Seneste 30 dage
+        </button>
+        <button data-filter="all" onclick="setActivityFilter('all')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          Alle (180d)
+        </button>
+      </div>
     </div>
 
-    <div id="week-banner" class="mb-5 p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/80 text-sm text-slate-300 flex flex-col md:flex-row md:items-center md:justify-between gap-2"></div>
-
-    <div id="workouts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="text-xs text-slate-400 uppercase border-b border-slate-800">
+          <tr>
+            <th class="py-2.5 pr-4">Dato</th>
+            <th class="py-2.5 pr-4">Aktivitet</th>
+            <th class="py-2.5 pr-4">Varighed</th>
+            <th class="py-2.5 pr-4">Watt (NP)</th>
+            <th class="py-2.5 pr-4">Puls</th>
+            <th class="py-2.5 pr-4">EF</th>
+            <th class="py-2.5 pr-4">Pw:Hr</th>
+            <th class="py-2.5 pr-4">TSS</th>
+            <th class="py-2.5 w-28">Zoner</th>
+          </tr>
+        </thead>
+        <tbody id="activities-body" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+      </table>
+    </div>
   </section>
 
-  <!-- Charts (5 key progression graphs) -->
+  <!-- Charts -->
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-xl font-bold text-white">📊 Udvikling &amp; Tendenser</h2>
+    <span class="text-xs text-slate-400">Baseret på gennemførte pas (seneste 180 dage)</span>
+  </div>
   <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
     <div class="card p-5">
-      <h3 class="text-base font-semibold text-white mb-3">1. 📈 Aerob Effektivitet (EF = NP / Puls + 7d snit)</h3>
+      <h3 class="text-base font-semibold text-white mb-3">1. 📈 Aerob Effektivitet (EF = NP / Puls + snit)</h3>
       <canvas id="efChart" height="140"></canvas>
     </div>
     <div class="card p-5">
@@ -95,194 +221,377 @@
       <h3 class="text-base font-semibold text-white mb-3">5. 🏋️ Fitness (CTL) &amp; Træthed (ATL)</h3>
       <canvas id="pmcChart" height="90"></canvas>
     </div>
-  </section>
-
-  <!-- Recent Activities -->
-  <section class="card p-5 md:p-6">
-    <h2 class="text-xl font-bold text-white mb-4">🏁 Seneste Gennemførte Træninger</h2>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm text-left">
-        <thead class="text-xs text-slate-400 uppercase border-b border-slate-800">
-          <tr>
-            <th class="py-2.5 pr-4">Dato</th>
-            <th class="py-2.5 pr-4">Aktivitet</th>
-            <th class="py-2.5 pr-4">Varighed</th>
-            <th class="py-2.5 pr-4">Gns / NP Watt</th>
-            <th class="py-2.5 pr-4">Gns Puls</th>
-            <th class="py-2.5 pr-4">EF</th>
-            <th class="py-2.5 pr-4">Pw:Hr</th>
-            <th class="py-2.5">TSS</th>
-          </tr>
-        </thead>
-        <tbody id="activities-body" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
-      </table>
+    <div class="card p-5 lg:col-span-2">
+      <h3 class="text-base font-semibold text-white mb-3">6. ❤️ Restitution: HRV (ms) &amp; Hvilepuls (bpm)</h3>
+      <canvas id="hrvChart" height="95"></canvas>
     </div>
   </section>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 hidden px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-xl"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-xl"></div>
 
   <script>
     let athleteFTP = 285;
-    let planData = [];
-    let selectedWeek = 1;
+    let athleteMaxHR = 204;
+    let athleteWeight = null;
+    let activitiesData = [];
+    let wellnessData = [];
+    let selectedActivityIdx = 0;
+    let activityFilter = 'recent15';
+
     let efChartInstance = null;
-    let tssChartInstance = null;
+    let driftChartInstance = null;
+    let volChartInstance = null;
+    let zoneChartInstance = null;
+    let pmcChartInstance = null;
+    let hrvChartInstance = null;
+
+    const ZONE_META = [
+      { key: 'Z1', name: 'Z1 Restitution', cls: 'z1', dot: '#64748b' },
+      { key: 'Z2', name: 'Z2 Udholdenhed', cls: 'z2', dot: '#3b82f6' },
+      { key: 'Z3', name: 'Z3 Tempo', cls: 'z3', dot: '#10b981' },
+      { key: 'Z4', name: 'Z4 Tærskel', cls: 'z4', dot: '#f59e0b' },
+      { key: 'Z5+', name: 'Z5+ VO2max', cls: 'z5', dot: '#ef4444' },
+    ];
+    const DA_WEEKDAYS = ['Søn', 'Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør'];
+    const DA_MONTHS = ['jan.', 'feb.', 'mar.', 'apr.', 'maj', 'jun.', 'jul.', 'aug.', 'sep.', 'okt.', 'nov.', 'dec.'];
 
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
-      t.className = `fixed bottom-5 right-5 px-4 py-3 rounded-xl text-white text-sm font-medium shadow-xl ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
+      t.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-white text-sm font-medium shadow-xl ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
       t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 3500);
     }
 
+    function formatDuration(mins) {
+      if (mins == null || isNaN(mins)) return '—';
+      const total = Math.round(mins);
+      const h = Math.floor(total / 60);
+      const m = total % 60;
+      return h === 0 ? `${m}m` : `${h}t ${String(m).padStart(2, '0')}m`;
+    }
+
+    function formatDanishDate(dateStr) {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d)) return dateStr;
+      return `${DA_WEEKDAYS[d.getDay()]} ${d.getDate()}. ${DA_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function formatShortDate(dateStr) {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d)) return dateStr;
+      return `${DA_WEEKDAYS[d.getDay()]} ${d.getDate()}. ${DA_MONTHS[d.getMonth()]}`;
+    }
+
+    function formatRelativeDate(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr + 'T00:00:00');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.round((today - d) / 86400000);
+      if (diffDays === 0) return 'I dag';
+      if (diffDays === 1) return 'I går';
+      if (diffDays > 1 && diffDays <= 14) return `For ${diffDays} dage siden`;
+      if (diffDays > 14) return `For ${Math.round(diffDays / 7)} uger siden`;
+      return dateStr;
+    }
+
+    function formatRideType(type) {
+      if (!type) return 'Cykling';
+      if (type === 'VirtualRide') return 'Indendørs / Zwift';
+      if (type === 'Ride') return 'Udendørs';
+      return type;
+    }
+
+    function extractZoneSecs(zoneTimes) {
+      const z = [0, 0, 0, 0, 0];
+      if (!Array.isArray(zoneTimes)) return z;
+      zoneTimes.forEach((item, idx) => {
+        if (item && typeof item === 'object') {
+          const id = (item.id || '').toUpperCase();
+          const secs = Number(item.secs) || 0;
+          if (id === 'Z1') z[0] += secs;
+          else if (id === 'Z2') z[1] += secs;
+          else if (id === 'Z3') z[2] += secs;
+          else if (id === 'Z4') z[3] += secs;
+          else if (id === 'Z5' || id === 'Z6' || id === 'Z7') z[4] += secs;
+        } else if (typeof item === 'number') {
+          z[Math.min(idx, 4)] += item || 0;
+        }
+      });
+      return z;
+    }
+
+    function buildMiniZoneBar(zoneTimes) {
+      const z = extractZoneSecs(zoneTimes);
+      const total = z.reduce((s, v) => s + v, 0);
+      if (total <= 0) return '<span class="text-xs text-slate-600">—</span>';
+      const segs = z.map((secs, i) => {
+        const pct = (secs / total) * 100;
+        if (pct < 1) return '';
+        return `<div title="${ZONE_META[i].key}: ${Math.round(secs / 60)}m (${Math.round(pct)}%)" class="${ZONE_META[i].cls} h-2" style="width:${pct.toFixed(1)}%"></div>`;
+      }).join('');
+      return `<div class="flex w-24 rounded overflow-hidden bg-slate-800">${segs}</div>`;
+    }
+
+    function getDriftColor(drift) {
+      if (drift === null || drift === undefined) return 'text-slate-400';
+      if (drift <= 5) return 'text-emerald-400';
+      if (drift <= 8) return 'text-amber-400';
+      return 'text-rose-400';
+    }
+
+    function avgOf(arr) {
+      if (!arr.length) return null;
+      return +(arr.reduce((s, v) => s + v, 0) / arr.length).toFixed(1);
+    }
+
+    function avgOf2(arr) {
+      if (!arr.length) return null;
+      return +(arr.reduce((s, v) => s + v, 0) / arr.length).toFixed(2);
+    }
+
+    function daysAgoCutoff(days) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - days);
+      return d.toISOString().slice(0, 10);
+    }
+
     async function loadAll() {
       try {
-        const [athRes, actRes, planRes] = await Promise.all([
+        const [athRes, actRes, wellRes] = await Promise.all([
           fetch('/api/athlete').then(r => r.json()),
           fetch('/api/activities?days=180').then(r => r.json()),
-          fetch('/api/plan').then(r => r.json()),
+          fetch('/api/wellness?days=180').then(r => r.json()),
         ]);
 
         athleteFTP = athRes.ftp || 285;
-        document.getElementById('kpi-ftp').textContent = `${athleteFTP} W`;
-        document.getElementById('kpi-hr').textContent = `Makspuls: ${athRes.max_hr || 204} bpm`;
+        athleteMaxHR = athRes.max_hr || 204;
+        athleteWeight = athRes.weight || null;
+        activitiesData = actRes || [];
+        wellnessData = wellRes || [];
+        selectedActivityIdx = 0;
 
-        planData = planRes;
-        renderWeekTabs();
-        renderWeek(selectedWeek);
-
-        renderActivities(actRes);
-        renderCharts(actRes);
+        renderSummaryKPIs(activitiesData);
+        renderSpotlight(selectedActivityIdx);
+        renderActivities(activitiesData);
+        renderCharts(activitiesData);
+        renderWellness(wellnessData);
       } catch (e) {
         console.error(e);
         showToast('Fejl ved indlæsning fra Intervals.icu', true);
       }
     }
 
-    function renderWeekTabs() {
-      const container = document.getElementById('week-tabs');
-      container.innerHTML = '';
-      planData.forEach(w => {
-        const btn = document.createElement('button');
-        const active = w.week === selectedWeek;
-        const isRec = w.type === 'recovery';
-        btn.className = `px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${
-          active ? 'bg-blue-600 text-white' :
-          isRec ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/60 hover:bg-emerald-900/60' :
-          'bg-slate-800 text-slate-300 hover:bg-slate-700'
-        }`;
-        btn.textContent = w.week === 4 ? `Uge 4 (Jul)` : `Uge ${w.week}`;
-        btn.onclick = () => { selectedWeek = w.week; renderWeekTabs(); renderWeek(w.week); };
-        container.appendChild(btn);
-      });
+    function renderSummaryKPIs(acts) {
+      const cut7 = daysAgoCutoff(7);
+      const cut30 = daysAgoCutoff(30);
+
+      const acts7 = acts.filter(a => a.date >= cut7);
+      const hrs7 = acts7.reduce((s, a) => s + (a.duration_min || 0), 0) / 60;
+      const tss7 = acts7.reduce((s, a) => s + (a.tss || 0), 0);
+      document.getElementById('kpi-7d-hours').textContent = `${hrs7.toFixed(1)} t`;
+      document.getElementById('kpi-7d-sub').textContent = `${acts7.length} pas • ${Math.round(tss7)} TSS`;
+
+      const acts30 = acts.filter(a => a.date >= cut30);
+      const hrs30 = acts30.reduce((s, a) => s + (a.duration_min || 0), 0) / 60;
+      const ef30 = avgOf2(acts30.map(a => a.ef).filter(v => v !== null));
+      document.getElementById('kpi-30d-hours').textContent = `${hrs30.toFixed(1)} t`;
+      document.getElementById('kpi-30d-sub').textContent = `${acts30.length} pas • Gns. EF: ${ef30 ?? '—'}`;
+
+      const latestPmc = acts.find(a => a.ctl !== null);
+      if (latestPmc) {
+        const ctl = Math.round(latestPmc.ctl);
+        const atl = Math.round(latestPmc.atl || 0);
+        const tsb = ctl - atl;
+        document.getElementById('kpi-ctl').textContent = `CTL ${ctl}`;
+        document.getElementById('kpi-form-sub').textContent = `ATL ${atl} • Form (TSB): ${tsb > 0 ? '+' + tsb : tsb}`;
+      }
+
+      document.getElementById('kpi-ftp').textContent = `${athleteFTP} W`;
+      document.getElementById('kpi-hr').textContent = `Makspuls: ${athleteMaxHR} bpm • ${acts.length} ture (180d)`;
     }
 
-    function renderWeek(weekNum) {
-      const w = planData.find(x => x.week === weekNum);
-      if (!w) return;
+    function selectSpotlight(idx) {
+      if (idx < 0 || idx >= activitiesData.length) return;
+      selectedActivityIdx = idx;
+      renderSpotlight(idx);
+      renderActivities(activitiesData);
+    }
 
-      document.getElementById('week-banner').innerHTML = `
-        <div>
-          <span class="font-semibold text-white">${w.block}</span>
-          <span class="text-slate-400 ml-2">(${w.start_date} til ${w.end_date})</span>
-          <div class="text-xs text-slate-400 mt-0.5">${w.note}</div>
-        </div>
-        <div class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-blue-300 border border-slate-700 whitespace-nowrap">
-          Total: ${w.total_hours} timer
-        </div>
-      `;
+    function stepSpotlight(delta) {
+      const next = selectedActivityIdx + delta;
+      if (next >= 0 && next < activitiesData.length) selectSpotlight(next);
+    }
 
-      const grid = document.getElementById('workouts-grid');
-      grid.innerHTML = '';
-      w.workouts.forEach(wo => {
-        const totalMin = wo.duration_min;
-        const bars = wo.blocks.map(b => {
-          const widthPct = Math.max(8, (b.duration_min / totalMin) * 100);
-          const watts = Math.round((b.pct_ftp / 100) * athleteFTP);
-          const zClass = b.zone.toLowerCase();
-          return `<div title="${b.label}: ${b.duration_min}m @ ${watts}W (${b.pct_ftp}%)" class="${zClass} h-3 rounded-sm" style="width:${widthPct}%"></div>`;
+    function renderSpotlight(idx) {
+      const a = activitiesData[idx];
+      if (!a) {
+        document.getElementById('spot-title').textContent = 'Ingen gennemførte træninger fundet';
+        return;
+      }
+
+      const isLatest = idx === 0;
+      const badge = document.getElementById('spot-badge');
+      badge.textContent = isLatest ? 'Seneste træning' : `Valgt træning (#${idx + 1})`;
+      badge.className = isLatest
+        ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30'
+        : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30';
+
+      document.getElementById('spot-type').textContent = formatRideType(a.type);
+      document.getElementById('spot-rel-date').textContent = formatRelativeDate(a.date);
+      document.getElementById('spot-title').textContent = a.name || 'Cykling';
+      document.getElementById('spot-date-line').textContent = formatDanishDate(a.date);
+
+      document.getElementById('spot-prev-btn').disabled = idx >= activitiesData.length - 1;
+      document.getElementById('spot-next-btn').disabled = idx <= 0;
+      document.getElementById('spot-latest-btn').classList.toggle('hidden', isLatest);
+
+      document.getElementById('spot-duration').textContent = formatDuration(a.duration_min);
+      document.getElementById('spot-duration-sub').textContent = `${Math.round(a.duration_min || 0)} minutter`;
+
+      const npW = a.np_watts ? Math.round(a.np_watts) : null;
+      const avgW = a.avg_watts ? Math.round(a.avg_watts) : null;
+      document.getElementById('spot-watts').textContent = npW ? `${npW} W` : (avgW ? `${avgW} W` : '— W');
+      const pctFtp = npW && athleteFTP ? Math.round((npW / athleteFTP) * 100) : null;
+      document.getElementById('spot-watts-sub').textContent = pctFtp ? `${pctFtp}% af FTP` : 'Normalized Power';
+
+      const avgHr = a.avg_hr ? Math.round(a.avg_hr) : null;
+      const maxHr = a.max_hr ? Math.round(a.max_hr) : null;
+      document.getElementById('spot-hr').textContent = avgHr ? `${avgHr}${maxHr ? ' / ' + maxHr : ''}` : '—';
+      const pctMaxHr = avgHr && athleteMaxHR ? Math.round((avgHr / athleteMaxHR) * 100) : null;
+      document.getElementById('spot-hr-sub').textContent = pctMaxHr ? `${pctMaxHr}% af makspuls (bpm)` : 'bpm';
+
+      const cut30 = daysAgoCutoff(30);
+      const ef30 = avgOf2(activitiesData.filter(x => x.date >= cut30 && x.ef !== null).map(x => x.ef));
+      document.getElementById('spot-ef').textContent = a.ef != null ? a.ef.toFixed(2) : '—';
+      if (a.ef != null && ef30 != null) {
+        const diff = +(a.ef - ef30).toFixed(2);
+        document.getElementById('spot-ef-sub').textContent = `${diff > 0 ? '+' : ''}${diff} vs. 30d snit (${ef30})`;
+      } else {
+        document.getElementById('spot-ef-sub').textContent = 'NP / Gns. puls';
+      }
+
+      const driftEl = document.getElementById('spot-drift');
+      driftEl.textContent = a.decoupling != null ? `${a.decoupling}%` : '—';
+      driftEl.className = `text-xl font-bold mt-1 ${getDriftColor(a.decoupling)}`;
+      document.getElementById('spot-drift-sub').textContent = a.decoupling == null ? 'Ikke beregnet'
+        : a.decoupling <= 5 ? 'God aerob stabilitet (< 5%)'
+        : a.decoupling <= 8 ? 'Moderat drift (5–8%)'
+        : 'Høj drift (> 8%)';
+
+      document.getElementById('spot-tss').textContent = a.tss != null ? Math.round(a.tss) : '—';
+      const tssPerHr = (a.tss != null && a.duration_min > 0) ? Math.round(a.tss / (a.duration_min / 60)) : null;
+      document.getElementById('spot-tss-sub').textContent = tssPerHr ? `${tssPerHr} TSS/time` : 'Træningsbelastning';
+
+      const zSecs = extractZoneSecs(a.zone_times);
+      const totalSecs = zSecs.reduce((s, v) => s + v, 0);
+      const barEl = document.getElementById('spot-zone-bar');
+      const legendEl = document.getElementById('spot-zone-legend');
+
+      if (totalSecs > 0) {
+        document.getElementById('spot-zone-total').textContent = `${Math.round(totalSecs / 60)} min registreret i watt-zoner`;
+        barEl.innerHTML = zSecs.map((secs, i) => {
+          const pct = (secs / totalSecs) * 100;
+          if (pct <= 0) return '';
+          return `<div title="${ZONE_META[i].name}: ${Math.round(secs / 60)} min (${Math.round(pct)}%)" class="${ZONE_META[i].cls} h-full" style="width:${pct.toFixed(1)}%"></div>`;
         }).join('');
-
-        const blocksList = wo.blocks.map(b => {
-          const watts = Math.round((b.pct_ftp / 100) * athleteFTP);
-          return `<div class="flex justify-between text-xs text-slate-400">
-            <span>${b.label}</span>
-            <span class="text-slate-200 font-medium">${b.duration_min}m @ ${watts}W (${b.pct_ftp}%)</span>
+        legendEl.innerHTML = zSecs.map((secs, i) => {
+          const mins = Math.round(secs / 60);
+          const pct = Math.round((secs / totalSecs) * 100);
+          return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
+            <span class="flex items-center gap-1.5 text-slate-300">
+              <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${ZONE_META[i].dot}"></span>
+              ${ZONE_META[i].key}
+            </span>
+            <span class="font-semibold ${mins > 0 ? 'text-white' : 'text-slate-600'}">${mins}m <span class="text-slate-400 font-normal">(${pct}%)</span></span>
           </div>`;
         }).join('');
+      } else {
+        document.getElementById('spot-zone-total').textContent = 'Ingen watt-zonedata for dette pas';
+        barEl.innerHTML = '<div class="w-full h-full bg-slate-800"></div>';
+        legendEl.innerHTML = '';
+      }
 
-        const card = document.createElement('div');
-        card.className = 'p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between gap-3';
-        card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
-              <span class="font-semibold text-blue-400">${wo.day} • ${wo.date}</span>
-              <span>${wo.duration_min} min</span>
-            </div>
-            <h4 class="font-bold text-white text-sm mb-1">${wo.title}</h4>
-            <div class="text-xs text-emerald-400 mb-2">📊 ${wo.metric}</div>
-            <div class="flex gap-1 mb-3">${bars}</div>
-            <div class="space-y-1">${blocksList}</div>
-          </div>
-          <div class="flex gap-2 pt-2 border-t border-slate-800">
-            <button onclick="pushWorkout('${wo.id}', '${wo.date}')" class="flex-1 py-1.5 px-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">
-              🚀 Send til Intervals.icu
-            </button>
-            <a href="/api/download-zwo/${wo.id}" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
-              .zwo
-            </a>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+      const ctxItems = [];
+      if (a.ctl != null) {
+        const ctl = Math.round(a.ctl);
+        const atl = Math.round(a.atl || 0);
+        const tsb = ctl - atl;
+        ctxItems.push(`<span>🏋️ Efter pas: <strong class="text-slate-200">CTL ${ctl}</strong> / ATL ${atl} / Form ${tsb > 0 ? '+' + tsb : tsb}</span>`);
+      }
+      const wDay = wellnessData.find(w => w.date === a.date);
+      if (wDay) {
+        if (wDay.hrv != null) ctxItems.push(`<span>❤️ Dagens HRV: <strong class="text-emerald-300">${wDay.hrv} ms</strong></span>`);
+        if (wDay.resting_hr != null) ctxItems.push(`<span>💓 Hvilepuls: <strong class="text-rose-300">${wDay.resting_hr} bpm</strong></span>`);
+        if (wDay.sleep_hours != null) ctxItems.push(`<span>😴 Søvn: <strong class="text-indigo-300">${wDay.sleep_hours} t</strong></span>`);
+      }
+      document.getElementById('spot-context').innerHTML = ctxItems.join('');
     }
 
-    async function pushWorkout(workoutId, targetDate) {
-      try {
-        const res = await fetch('/api/push-workout', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ workout_id: workoutId, target_date: targetDate }),
-        });
-        if (!res.ok) throw new Error(await res.text());
-        showToast('✅ Træning sendt til Intervals.icu (synkroniserer til Garmin & Zwift)!');
-      } catch (e) {
-        console.error(e);
-        showToast('❌ Kunne ikke sende træning til Intervals.icu', true);
-      }
+    function setActivityFilter(filter) {
+      activityFilter = filter;
+      document.querySelectorAll('#activity-filters .filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+        }`;
+      });
+      renderActivities(activitiesData);
     }
 
     function renderActivities(acts) {
-      document.getElementById('kpi-count').textContent = acts.length;
-      const latestEf = acts.find(a => a.ef !== null);
-      const latestDrift = acts.find(a => a.decoupling !== null);
-      if (latestEf) document.getElementById('kpi-ef').textContent = latestEf.ef;
-      if (latestDrift) document.getElementById('kpi-drift').textContent = `${latestDrift.decoupling}%`;
-
       const tbody = document.getElementById('activities-body');
       tbody.innerHTML = '';
-      acts.slice(0, 15).forEach(a => {
+
+      let filtered = acts.map((a, idx) => ({ a, idx }));
+      if (activityFilter === 'recent15') filtered = filtered.slice(0, 15);
+      else if (activityFilter === '7d') filtered = filtered.filter(item => item.a.date >= daysAgoCutoff(7));
+      else if (activityFilter === '30d') filtered = filtered.filter(item => item.a.date >= daysAgoCutoff(30));
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500">Ingen gennemførte træninger i den valgte periode.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(({ a, idx }) => {
+        const isSelected = idx === selectedActivityIdx;
         const tr = document.createElement('tr');
+        tr.className = `cursor-pointer hover:bg-slate-800/50 transition ${isSelected ? 'row-selected' : ''}`;
+        tr.onclick = () => {
+          selectSpotlight(idx);
+          document.getElementById('spotlight-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+
+        const wattText = a.np_watts ? `${Math.round(a.np_watts)} W` : (a.avg_watts ? `${Math.round(a.avg_watts)} W` : '—');
+        const hrText = a.avg_hr ? `${Math.round(a.avg_hr)} bpm` : '—';
+
         tr.innerHTML = `
-          <td class="py-2.5 pr-4 whitespace-nowrap">${a.date}</td>
-          <td class="py-2.5 pr-4 font-medium text-white">${a.name}</td>
-          <td class="py-2.5 pr-4">${a.duration_min} min</td>
-          <td class="py-2.5 pr-4">${a.avg_watts || '—'} / ${a.np_watts || '—'} W</td>
-          <td class="py-2.5 pr-4">${a.avg_hr || '—'} bpm</td>
-          <td class="py-2.5 pr-4 text-emerald-400 font-semibold">${a.ef || '—'}</td>
-          <td class="py-2.5 pr-4 text-sky-400">${a.decoupling !== null ? a.decoupling + '%' : '—'}</td>
-          <td class="py-2.5">${a.tss || '—'}</td>
+          <td class="py-2.5 pr-4 whitespace-nowrap">
+            <div class="font-medium text-slate-200">${formatShortDate(a.date)}</div>
+            <div class="text-[11px] text-slate-500">${a.date}</div>
+          </td>
+          <td class="py-2.5 pr-4">
+            <div class="font-medium text-white flex items-center gap-2">
+              ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-blue-400 inline-block"></span>' : ''}
+              <span>${a.name}</span>
+            </div>
+            <div class="text-[11px] text-slate-500">${formatRideType(a.type)}</div>
+          </td>
+          <td class="py-2.5 pr-4 whitespace-nowrap font-medium text-slate-200">${formatDuration(a.duration_min)}</td>
+          <td class="py-2.5 pr-4 whitespace-nowrap">${wattText}</td>
+          <td class="py-2.5 pr-4 whitespace-nowrap">${hrText}</td>
+          <td class="py-2.5 pr-4 text-emerald-400 font-semibold">${a.ef != null ? a.ef.toFixed(2) : '—'}</td>
+          <td class="py-2.5 pr-4 font-medium ${getDriftColor(a.decoupling)}">${a.decoupling !== null ? a.decoupling + '%' : '—'}</td>
+          <td class="py-2.5 pr-4 font-medium text-amber-300">${a.tss != null ? Math.round(a.tss) : '—'}</td>
+          <td class="py-2.5">${buildMiniZoneBar(a.zone_times)}</td>
         `;
         tbody.appendChild(tr);
       });
     }
-
-    let driftChartInstance = null;
-    let volChartInstance = null;
-    let zoneChartInstance = null;
-    let pmcChartInstance = null;
 
     function getWeekKey(dateStr) {
       const d = new Date(dateStr + 'T00:00:00');
@@ -301,7 +610,6 @@
         }
       };
 
-      // 1. EF + 7-point moving avg
       const efActs = sorted.filter(a => a.ef !== null);
       const efVals = efActs.map(a => a.ef);
       const efAvg = efVals.map((_, i) => {
@@ -321,7 +629,6 @@
         options: chartOpts
       });
 
-      // 2. Cardiac Drift (Pw:Hr %)
       const driftActs = sorted.filter(a => a.decoupling !== null);
       if (driftChartInstance) driftChartInstance.destroy();
       driftChartInstance = new Chart(document.getElementById('driftChart'), {
@@ -336,15 +643,12 @@
         options: chartOpts
       });
 
-      // 3 & 4. Weekly Volume & Zone Times
       const weekly = {};
       sorted.forEach(a => {
         const wk = getWeekKey(a.date);
         if (!weekly[wk]) weekly[wk] = { hours: 0, z: [0, 0, 0, 0, 0] };
         weekly[wk].hours += (a.duration_min || 0) / 60;
-        (a.zone_times || []).slice(0, 5).forEach((sec, idx) => {
-          weekly[wk].z[idx] += (sec || 0) / 60;
-        });
+        extractZoneSecs(a.zone_times).forEach((sec, idx) => { weekly[wk].z[idx] += sec / 60; });
       });
       const wkLabels = Object.keys(weekly).sort();
 
@@ -380,7 +684,6 @@
         }
       });
 
-      // 5. Fitness (CTL) & Fatigue (ATL)
       const pmcActs = sorted.filter(a => a.ctl !== null);
       if (pmcChartInstance) pmcChartInstance.destroy();
       pmcChartInstance = new Chart(document.getElementById('pmcChart'), {
@@ -393,6 +696,60 @@
           ]
         },
         options: chartOpts
+      });
+    }
+
+    function renderWellness(wellness) {
+      const sorted = [...wellness].reverse();
+      const hrvEntries = wellness.filter(w => w.hrv !== null);
+      const rhrEntries = wellness.filter(w => w.resting_hr !== null);
+      const sleepEntries = wellness.filter(w => w.sleep_hours !== null);
+      const weightEntries = wellness.filter(w => w.weight !== null);
+
+      if (hrvEntries.length) {
+        document.getElementById('kpi-hrv').textContent = `${hrvEntries[0].hrv} ms`;
+        document.getElementById('kpi-hrv-sub').textContent = `7-dages snit: ${avgOf(hrvEntries.slice(0, 7).map(w => w.hrv))} ms (${hrvEntries[0].date})`;
+      }
+      if (rhrEntries.length) {
+        document.getElementById('kpi-rhr').textContent = `${rhrEntries[0].resting_hr} bpm`;
+        document.getElementById('kpi-rhr-sub').textContent = `7-dages snit: ${avgOf(rhrEntries.slice(0, 7).map(w => w.resting_hr))} bpm`;
+      }
+      if (sleepEntries.length) {
+        document.getElementById('kpi-sleep').textContent = `${sleepEntries[0].sleep_hours} t`;
+        const score = sleepEntries[0].sleep_score;
+        document.getElementById('kpi-sleep-sub').textContent = score ? `Score: ${score} (${sleepEntries[0].date})` : `Dato: ${sleepEntries[0].date}`;
+      }
+      const latestWeight = weightEntries.length ? weightEntries[0].weight : athleteWeight;
+      if (latestWeight) {
+        document.getElementById('kpi-weight').textContent = `${latestWeight} kg`;
+        document.getElementById('kpi-wkg').textContent = `${(athleteFTP / latestWeight).toFixed(2)} W/kg`;
+      }
+
+      const hrvRhrDays = sorted.filter(w => w.hrv !== null || w.resting_hr !== null);
+      const hrvVals = hrvRhrDays.map(w => w.hrv);
+      const hrv7d = hrvVals.map((_, i) => {
+        const slice = hrvVals.slice(Math.max(0, i - 6), i + 1).filter(v => v !== null);
+        return slice.length ? +(slice.reduce((s, v) => s + v, 0) / slice.length).toFixed(1) : null;
+      });
+      if (hrvChartInstance) hrvChartInstance.destroy();
+      hrvChartInstance = new Chart(document.getElementById('hrvChart'), {
+        type: 'line',
+        data: {
+          labels: hrvRhrDays.map(w => w.date),
+          datasets: [
+            { label: 'HRV (ms)', data: hrvVals, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.1)', yAxisID: 'y', tension: 0.25, spanGaps: true },
+            { label: 'HRV 7d snit', data: hrv7d, borderColor: '#34d399', borderDash: [5, 4], yAxisID: 'y', tension: 0.3, pointRadius: 0, spanGaps: true },
+            { label: 'Hvilepuls (bpm)', data: hrvRhrDays.map(w => w.resting_hr), borderColor: '#fb7185', yAxisID: 'y1', tension: 0.25, spanGaps: true }
+          ]
+        },
+        options: {
+          plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 12 } } },
+          scales: {
+            x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+            y: { position: 'left', ticks: { color: '#34d399' }, grid: { color: '#1e293b' }, title: { display: true, text: 'HRV (ms)', color: '#34d399' } },
+            y1: { position: 'right', ticks: { color: '#fb7185' }, grid: { drawOnChartArea: false }, title: { display: true, text: 'Hvilepuls (bpm)', color: '#fb7185' } }
+          }
+        }
       });
     }
 
