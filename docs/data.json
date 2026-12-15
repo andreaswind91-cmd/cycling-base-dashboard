@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 03:07 UTC",
+  "updated_at": "2026-12-15 00:18 UTC",
   "athlete": {
     "id": "i115519",
     "name": "Andreas Wind",
@@ -9,6 +9,57 @@
     "weight": null
   },
   "activities": [
+    {
+      "id": "i222560159",
+      "date": "2026-12-14",
+      "name": "Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 78.6,
+      "avg_watts": null,
+      "np_watts": 232,
+      "avg_hr": 170,
+      "max_hr": 180,
+      "tss": 75,
+      "ef": 1.36,
+      "decoupling": -0.3,
+      "eftp": null,
+      "ctl": 13.934101,
+      "atl": 30.293344,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 270
+        },
+        {
+          "id": "Z2",
+          "secs": 1072
+        },
+        {
+          "id": "Z3",
+          "secs": 3368
+        },
+        {
+          "id": "Z4",
+          "secs": 4
+        },
+        {
+          "id": "Z5",
+          "secs": 0
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 12
+        }
+      ]
+    },
     {
       "id": "i222100730",
       "date": "2026-12-13",
@@ -2376,6 +2427,22 @@
   ],
   "wellness": [
     {
+      "date": "2026-12-14",
+      "hrv": 82.0,
+      "hrv_sdnn": null,
+      "resting_hr": 55,
+      "weight": null,
+      "sleep_hours": 7.78,
+      "sleep_score": 53.0,
+      "readiness": null,
+      "spo2": null,
+      "respiration": null,
+      "vo2max": 46.0,
+      "ctl": 13.9,
+      "atl": 30.3,
+      "ramp_rate": 4.7
+    },
+    {
       "date": "2026-12-13",
       "hrv": null,
       "hrv_sdnn": null,
@@ -3190,22 +3257,6 @@
       "ctl": 13.8,
       "atl": 36.4,
       "ramp_rate": 7.3
-    },
-    {
-      "date": "2026-06-17",
-      "hrv": null,
-      "hrv_sdnn": null,
-      "resting_hr": 48,
-      "weight": null,
-      "sleep_hours": null,
-      "sleep_score": null,
-      "readiness": null,
-      "spo2": null,
-      "respiration": null,
-      "vo2max": null,
-      "ctl": 7.6,
-      "atl": 0.1,
-      "ramp_rate": -1.4
     }
   ],
   "plan": [
