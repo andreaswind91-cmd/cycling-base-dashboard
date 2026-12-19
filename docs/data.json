@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 11:24 UTC",
+  "updated_at": "2026-12-19 16:26 UTC",
   "athlete": {
     "id": "i115519",
     "name": "Andreas Wind",
@@ -9,6 +9,57 @@
     "weight": null
   },
   "activities": [
+    {
+      "id": "i224825220",
+      "date": "2026-12-19",
+      "name": "Indendørs cykling",
+      "type": "VirtualRide",
+      "duration_min": 49.0,
+      "avg_watts": null,
+      "np_watts": 267,
+      "avg_hr": 158,
+      "max_hr": 185,
+      "tss": 62,
+      "ef": 1.69,
+      "decoupling": 12.5,
+      "eftp": null,
+      "ctl": 19.349323,
+      "atl": 47.86975,
+      "zone_times": [
+        {
+          "id": "Z1",
+          "secs": 1026
+        },
+        {
+          "id": "Z2",
+          "secs": 83
+        },
+        {
+          "id": "Z3",
+          "secs": 149
+        },
+        {
+          "id": "Z4",
+          "secs": 1507
+        },
+        {
+          "id": "Z5",
+          "secs": 173
+        },
+        {
+          "id": "Z6",
+          "secs": 0
+        },
+        {
+          "id": "Z7",
+          "secs": 0
+        },
+        {
+          "id": "SS",
+          "secs": 534
+        }
+      ]
+    },
     {
       "id": "i224385863",
       "date": "2026-12-18",
@@ -2590,10 +2641,10 @@
       "readiness": null,
       "spo2": null,
       "respiration": null,
-      "vo2max": null,
-      "ctl": 17.9,
-      "atl": 39.6,
-      "ramp_rate": 6.7
+      "vo2max": 47.0,
+      "ctl": 19.3,
+      "atl": 47.9,
+      "ramp_rate": 8.1
     },
     {
       "date": "2026-12-18",
