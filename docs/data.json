@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 23:59 UTC",
+  "updated_at": "2026-12-22 06:13 UTC",
   "athlete": {
     "id": "i115519",
     "name": "Andreas Wind",
@@ -2576,60 +2576,25 @@
           "secs": 1012
         }
       ]
-    },
-    {
-      "id": "i159949211",
-      "date": "2026-06-24",
-      "name": "Hillerød Indendørs cykling",
-      "type": "VirtualRide",
-      "duration_min": 103.0,
-      "avg_watts": null,
-      "np_watts": 238,
-      "avg_hr": null,
-      "max_hr": null,
-      "tss": 103,
-      "ef": null,
-      "decoupling": null,
-      "eftp": null,
-      "ctl": 8.819707,
-      "atl": 13.762691,
-      "zone_times": [
-        {
-          "id": "Z1",
-          "secs": 3033
-        },
-        {
-          "id": "Z2",
-          "secs": 1104
-        },
-        {
-          "id": "Z3",
-          "secs": 700
-        },
-        {
-          "id": "Z4",
-          "secs": 481
-        },
-        {
-          "id": "Z5",
-          "secs": 332
-        },
-        {
-          "id": "Z6",
-          "secs": 401
-        },
-        {
-          "id": "Z7",
-          "secs": 129
-        },
-        {
-          "id": "SS",
-          "secs": 514
-        }
-      ]
     }
   ],
   "wellness": [
+    {
+      "date": "2026-12-22",
+      "hrv": 80.0,
+      "hrv_sdnn": null,
+      "resting_hr": 58,
+      "weight": null,
+      "sleep_hours": 6.23,
+      "sleep_score": 58.0,
+      "readiness": null,
+      "spo2": null,
+      "respiration": null,
+      "vo2max": null,
+      "ctl": 18.0,
+      "atl": 31.2,
+      "ramp_rate": 4.4
+    },
     {
       "date": "2026-12-21",
       "hrv": 83.0,
