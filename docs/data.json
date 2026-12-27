@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 21:19 UTC",
+  "updated_at": "2026-12-27 03:58 UTC",
   "athlete": {
     "id": "i115519",
     "name": "Andreas Wind",
@@ -2583,7 +2583,7 @@
       "date": "2026-12-26",
       "hrv": null,
       "hrv_sdnn": null,
-      "resting_hr": 60,
+      "resting_hr": 58,
       "weight": null,
       "sleep_hours": null,
       "sleep_score": null,
