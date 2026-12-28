@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 21:49 UTC",
+  "updated_at": "2026-12-28 04:28 UTC",
   "athlete": {
     "id": "i115519",
     "name": "Andreas Wind",
@@ -2576,60 +2576,25 @@
           "secs": 1255
         }
       ]
-    },
-    {
-      "id": "i161571094",
-      "date": "2026-06-30",
-      "name": "København Indendørs cykling",
-      "type": "Ride",
-      "duration_min": 153.4,
-      "avg_watts": null,
-      "np_watts": 238,
-      "avg_hr": 163,
-      "max_hr": 183,
-      "tss": 154,
-      "ef": 1.46,
-      "decoupling": 2.7,
-      "eftp": null,
-      "ctl": 13.810104,
-      "atl": 36.400944,
-      "zone_times": [
-        {
-          "id": "Z1",
-          "secs": 3166
-        },
-        {
-          "id": "Z2",
-          "secs": 2025
-        },
-        {
-          "id": "Z3",
-          "secs": 1929
-        },
-        {
-          "id": "Z4",
-          "secs": 1038
-        },
-        {
-          "id": "Z5",
-          "secs": 516
-        },
-        {
-          "id": "Z6",
-          "secs": 426
-        },
-        {
-          "id": "Z7",
-          "secs": 104
-        },
-        {
-          "id": "SS",
-          "secs": 1377
-        }
-      ]
     }
   ],
   "wellness": [
+    {
+      "date": "2026-12-28",
+      "hrv": null,
+      "hrv_sdnn": null,
+      "resting_hr": 60,
+      "weight": null,
+      "sleep_hours": null,
+      "sleep_score": null,
+      "readiness": null,
+      "spo2": null,
+      "respiration": null,
+      "vo2max": null,
+      "ctl": 18.5,
+      "atl": 25.4,
+      "ramp_rate": 0.1
+    },
     {
       "date": "2026-12-27",
       "hrv": 74.0,
@@ -3653,22 +3618,6 @@
       "ctl": 13.5,
       "atl": 31.6,
       "ramp_rate": 4.7
-    },
-    {
-      "date": "2026-06-30",
-      "hrv": null,
-      "hrv_sdnn": null,
-      "resting_hr": 61,
-      "weight": null,
-      "sleep_hours": null,
-      "sleep_score": null,
-      "readiness": null,
-      "spo2": null,
-      "respiration": null,
-      "vo2max": 50.0,
-      "ctl": 13.8,
-      "atl": 36.4,
-      "ramp_rate": 7.3
     }
   ],
   "plan": [
