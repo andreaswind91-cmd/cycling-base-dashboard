@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 15:26 UTC",
+  "updated_at": "2026-12-29 01:26 UTC",
   "athlete": {
     "id": "i115519",
     "name": "Andreas Wind",
@@ -3602,22 +3602,6 @@
       "ctl": 13.2,
       "atl": 27.4,
       "ramp_rate": 4.6
-    },
-    {
-      "date": "2026-07-01",
-      "hrv": null,
-      "hrv_sdnn": null,
-      "resting_hr": 76,
-      "weight": null,
-      "sleep_hours": null,
-      "sleep_score": null,
-      "readiness": null,
-      "spo2": null,
-      "respiration": null,
-      "vo2max": null,
-      "ctl": 13.5,
-      "atl": 31.6,
-      "ramp_rate": 4.7
     }
   ],
   "plan": [
