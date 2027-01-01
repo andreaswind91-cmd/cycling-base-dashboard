@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 23:04 UTC",
+  "updated_at": "2027-01-01 05:04 UTC",
   "athlete": {
     "id": "i115519",
     "name": "Andreas Wind",
@@ -2580,6 +2580,22 @@
   ],
   "wellness": [
     {
+      "date": "2027-01-01",
+      "hrv": null,
+      "hrv_sdnn": null,
+      "resting_hr": 62,
+      "weight": null,
+      "sleep_hours": null,
+      "sleep_score": null,
+      "readiness": null,
+      "spo2": null,
+      "respiration": null,
+      "vo2max": null,
+      "ctl": 16.8,
+      "atl": 14.3,
+      "ramp_rate": -1.3
+    },
+    {
       "date": "2026-12-31",
       "hrv": 74.0,
       "hrv_sdnn": null,
@@ -3602,22 +3618,6 @@
       "ctl": 16.1,
       "atl": 39.8,
       "ramp_rate": 5.5
-    },
-    {
-      "date": "2026-07-04",
-      "hrv": 90.0,
-      "hrv_sdnn": null,
-      "resting_hr": 54,
-      "weight": null,
-      "sleep_hours": 4.92,
-      "sleep_score": 62.0,
-      "readiness": null,
-      "spo2": null,
-      "respiration": null,
-      "vo2max": null,
-      "ctl": 12.6,
-      "atl": 20.6,
-      "ramp_rate": 1.6
     }
   ],
   "plan": [
